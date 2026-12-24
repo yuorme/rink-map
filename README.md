@@ -1,8 +1,10 @@
 # rink-map
 
-Build a searchable skating map from a local JSON file, a public JSON feed or a custom importer. Each build produces a standalone HTML file and a JSON snapshot. There is no server to maintain.
+Build an interactive skating map from a local JSON file, a public JSON feed or a custom importer. Each build produces a standalone HTML file and a JSON snapshot. There is no server to maintain.
 
-Open rinks have green icons, closed rinks have red icons and uncertain listings use amber. Written labels show the same information. Pond listings use a diamond. Search by address or name, filter by status and rink type, or follow a Google Maps link. A rink without coordinates stays in the list with a search link.
+Open rinks have green icons, closed rinks have red icons and uncertain listings use amber. Written labels show the same information. Pond listings use a diamond. Choose **Near me** to sort by straight-line distance, filter by status and rink type, or follow a Google Maps link. A rink without coordinates stays in the list with a search link.
+
+Location is opt-in. On HTTPS or localhost, allow location access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. Distances update in the browser. The app does not store your position or send it to a server. Online street tiles request the visible map area from CARTO. Google Maps links contain the rink destination only.
 
 ## Quick start
 
