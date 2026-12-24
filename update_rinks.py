@@ -1,5 +1,6 @@
 """Compile a source profile into an independently downloadable map and JSON."""
 import argparse
+from base64 import b64encode
 import html
 import json
 import os
@@ -89,6 +90,9 @@ def write_site(folder, rows, stamp, output):
     settings = dict(zoom=11, minZoom=2, bounds=None, labels=[], pairs=[], origin=[0,0],
                     credits='© <a href="https://osm.org/copyright">OpenStreetMap contributors</a>')
     settings.update(opts)
+    if settings.get('satellite'):
+        image = (folder/'satellite.webp').read_bytes()
+        settings['satellite']['image'] = 'data:image/webp;base64,' + b64encode(image).decode('ascii')
     # Browser-scoped CARTO Basemaps key, visible in the published HTML.
     settings['cartoKey'] = os.environ.get('CARTO_API_KEY', '').strip()
     settings['offline'] = geometry.exists()

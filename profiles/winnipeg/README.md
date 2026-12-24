@@ -13,3 +13,12 @@ The locations.json file supplies coordinates for known name and address combinat
 Contains information licensed under the [Open Government Licence – Winnipeg](https://data.winnipeg.ca/). City datasets include [Addresses](https://data.winnipeg.ca/d/cam2-ii3u), [Park Asset Inventory](https://data.winnipeg.ca/d/dk7c-zxyd), [Parks and Open Space](https://data.winnipeg.ca/d/tx3d-pfxq) and [LRS Speed Limits](https://data.winnipeg.ca/d/j5wn-5wz7). The City does not endorse this map. The winter skating page is a separate source of listing facts. See the [City conditions of use](https://www.winnipeg.ca/connect/conditions-use).
 
 The overview uses water features from [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. Street tiles are from CARTO. Leaflet 1.9.4 and its BSD licence are embedded in the generated map. Keep map attribution visible.
+
+## Satellite
+
+Contains modified Copernicus Sentinel data 2026. The satellite layer uses [Sentinel-2B Level-2A true colour imagery](https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/U/PA/2026/9/S2B_14UPA_20260921_0_L2A/TCI.tif) acquired September 21, 2026, distributed via the Copernicus Sentinel-2 cloud-optimized GeoTIFF collection on AWS. The source resolution is approximately 10 metres per pixel. Zooming in enlarges that image. The photo cannot establish current ice conditions.
+
+The following GDAL commands reproduce the crop from the linked TCI.tif. Update the date, bounds and credits in config.json if replacing it.
+
+    gdalwarp -t_srs EPSG:3857 -te_srs EPSG:4326 -te -97.56 49.6 -96.72 50.15 -ts 4800 0 -r bilinear TCI.tif satellite.tif
+    gdal_translate -of WEBP -co QUALITY=77 satellite.tif satellite.webp

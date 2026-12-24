@@ -29,6 +29,17 @@ class MapTests(unittest.TestCase):
             rows = json.loads((Path(d)/'rinks.json').read_text())['rinks']
             self.assertEqual(len(rows), 3)
 
+    @patch('update_rinks.fetch', return_value='fixture')
+    @patch('update_rinks.from_provider', return_value=[])
+    @patch.dict('os.environ', {'CARTO_API_KEY': ''})
+    def test_offline_satellite(self, provider, fetch):
+        with TemporaryDirectory() as d:
+            generate('winnipeg', Path(d))
+            page = (Path(d)/'index.html').read_text(encoding='utf-8')
+            self.assertIn('data:image/webp;base64,UklGR', page)
+            self.assertIn('Copernicus Sentinel data', page)
+            self.assertNotIn('base64', (Path(d)/'rinks.json').read_text())
+
     def test_untrusted_text(self):
         row = from_json('[{"name":"</script>","status":"unexpected"}]', 'Here')[0]
         self.assertEqual(row[2], 'Verify')

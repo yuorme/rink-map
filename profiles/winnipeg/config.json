@@ -156,5 +156,19 @@
       "St. Vital Park Duck Pond",
       "St. Vital Park · Parking Lot"
     ]
-  ]
+  ],
+  "satellite": {
+    "bounds": [
+      [
+        49.6,
+        -97.56
+      ],
+      [
+        50.15,
+        -96.72
+      ]
+    ],
+    "date": "Sep 21, 2026",
+    "credits": "Contains modified <a href=\"https://dataspace.copernicus.eu/\">Copernicus Sentinel data</a> 2026"
+  }
 }

@@ -43,9 +43,13 @@ For HTML or custom data, add a trusted `provider.py` to your profile. Implement 
 
 ## Street map
 
-Request a [CARTO Basemaps key](https://carto.com/basemaps/apikey) and set CARTO_API_KEY in the build environment or as a GitHub Actions repository secret. Rebuild after changing it. The key is public in the generated HTML and tile requests. Use a dedicated browser key restricted to the site domain. Never use a private account token. Without a key the map hides the layer selector and makes no CARTO requests.
+Request a [CARTO Basemaps key](https://carto.com/basemaps/apikey) and set CARTO_API_KEY in the build environment or as a GitHub Actions repository secret. Rebuild after changing it. The key is public in the generated HTML and tile requests. Use a dedicated browser key restricted to the site domain. Never use a private account token. Without a key the map hides the Street map button and makes no CARTO requests.
 
 With a key, profiles without offline geometry use online street tiles by default. The list, pins and configured labels still work offline. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
+
+## Satellite imagery
+
+Profiles can include an offline satellite layer. Supply a north-up Web Mercator (EPSG:3857) image called `satellite.webp` in the profile folder. Add a `satellite` object to config.json with `bounds` as [[south, west], [north, east]] in degrees, a display `date` and attribution HTML in `credits`. The build embeds the image in the map. Only profiles with imagery show the Satellite button. Outside the image footprint the overview remains visible.
 
 ## GitHub Pages
 
