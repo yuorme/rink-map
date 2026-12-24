@@ -10,7 +10,17 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 .distance{color:#1557aa;font-weight:bold;font-variant-numeric:tabular-nums}
 .distance:not(:empty):after{content:" · ";color:var(--muted)}.position{background:#166af8;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #166af82b,0 1px 5px #18304a66;pointer-events:none!important}
 @media(max-width:720px){#near{height:30px}.row{gap:7px;padding:3px}}
-.status,.types{gap:6px;margin-top:14px}.status button,.types button{flex:auto;font-size:13px;white-space:nowrap;font-weight:600;height:36px;border:1px solid var(--line);border-radius:8px}.status button[aria-pressed=true]{background:#173758;color:white;border-color:#173758}.types button[aria-pressed=true]{background:#eaf3ff;color:#124da0;border-color:#6299e6}.types{margin-top:9px}.types button{height:38px}.types button:nth-child(2)[aria-pressed=true]{background:#f4ecff;color:#6935ac;border-color:#aa8ade}.dot{background:var(--c);border-radius:50%;width:8px;height:8px;flex:none}.Open{--c:#008557;--fg:#006848;--bg:#dff7ed}.Closed{--c:#d33340;--fg:#b12333;--bg:#ffebec}.Verify{--c:#ba7300;--fg:#8b5300;--bg:#fff2cd}
+.status,.types{gap:6px;margin-top:14px}.status button,.types button{flex:auto;font-size:13px;white-space:nowrap;font-weight:600;height:36px;border:1px solid var(--line);border-radius:8px}.status button[aria-pressed=true]{background:#173758;color:white;border-color:#173758}.types button[aria-pressed=true]{background:#eaf3ff;color:#124da0;border-color:#6299e6}.types{margin-top:9px}.types button{height:38px}.typeHeading{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-top:9px}
+#allTypes{color:var(--blue);min-height:28px;padding:0 5px;border-radius:6px}
+#allTypes:disabled{color:var(--muted);cursor:default}
+#allTypes:disabled:before{content:'✓'}
+.types{margin-top:4px}
+.types button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.types button[aria-pressed=false]{color:var(--muted)}
+.types button[aria-pressed=false] .symbol{background:#8293a6}
+.types button[aria-pressed=true] .symbol{background:#1963cf}
+.types svg,.types .symbol{pointer-events:none}
+@media(max-width:720px){.typeHeading{margin-top:3px;font-size:12px}#allTypes{min-height:25px}.filters .types{margin-top:2px}}.dot{background:var(--c);border-radius:50%;width:8px;height:8px;flex:none}.Open{--c:#008557;--fg:#006848;--bg:#dff7ed}.Closed{--c:#d33340;--fg:#b12333;--bg:#ffebec}.Verify{--c:#ba7300;--fg:#8b5300;--bg:#fff2cd}
 .head{padding:12px 22px;background:#f5f8fb;border-block:1px solid var(--line);justify-content:space-between;font-weight:bold;font-size:13px}.head button{font-weight:normal;color:var(--blue);background:none}#list{overflow:auto;flex:1;display:block}.item{gap:13px;padding:18px 20px;border-bottom:1px solid var(--line);cursor:pointer}.item:hover,.item.active{background:#eff6ff}.item.active{box-shadow:inset 4px 0 var(--blue)}.desc{flex:1;min-width:0}.desc button{text-align:left;display:block;font-weight:bold;line-height:1.32;font-size:15px;letter-spacing:-.2px;background:none}.addr{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.4}.tag{font-size:12px;font-weight:600;gap:5px;padding:5px 9px;color:var(--fg);background:var(--bg);border-radius:24px}.tag .dot{width:7px;height:7px}.symbol,.pin{display:grid;place-items:center;background:var(--blue);color:white;border-radius:50%;width:28px;height:28px;position:relative;flex-shrink:0}.pond{background:var(--purple);border-radius:7px;transform:rotate(45deg) scale(.89)}.pond svg{transform:rotate(-45deg)}.symbol svg,.pin svg{width:20px;height:20px}.pin,.item .symbol{background:var(--c)}.types .symbol{background:#45617c;width:22px;height:22px}.types svg{width:16px;height:16px}
 #map{flex:1;background:#e8edef;isolation:isolate;font-family:Arial,sans-serif}.pin{border:2px solid white;box-shadow:0 2px 5px #0b274a55;width:32px;height:32px}.leaflet-marker-icon:hover,.chosen{z-index:9999!important}.chosen .pin,.leaflet-marker-icon:hover .pin{outline:3px solid #102f55}.leaflet-popup-content{margin:20px;width:235px!important;color:#122c4a}.leaflet-popup-content h2{font-size:18px;line-height:1.22;margin:12px 0 0}.leaflet-popup-content p{margin:10px 0}.leaflet-popup-content a{background:var(--blue);color:white;padding:11px;border-radius:8px;font-size:14px;margin-top:15px}.leaflet-popup-content .head{background:none;padding:0 8px 0 0;border:none}.leaflet-control-attribution{font-size:10px!important}.mapwrap{position:relative;flex:1;display:flex;min-width:0}.switch,.controls{position:absolute;z-index:4;background:white;padding:4px;border-radius:10px;box-shadow:0 2px 10px #142f4b30}.switch{top:18px;left:18px}
 #imageryDate{position:absolute;z-index:3;bottom:30px;left:12px;background:#102d50e6;color:white;padding:6px 9px;font-size:12px;border-radius:6px;pointer-events:none}
@@ -28,7 +38,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 @media(max-width:359px){.types.expanded .symbol{display:none}}
 </style>
 <header><div class="brand"><span class="logo"></span>__TITLE__</div><div class="tools"><span>Snapshot · __DATE__</span><a target="_blank" rel="noopener" href="__SOURCE__">Source updates →</a></div></header>
-<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">This snapshot is over 48 hours old. Check Source updates before skating.</div><main><aside><div class="filters"><div class="row"><button id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" hidden>Stop</button></div><div class="status"></div><div class="types"></div></div>
+<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">This snapshot is over 48 hours old. Check Source updates before skating.</div><main><aside><div class="filters"><div class="row"><button id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" hidden>Stop</button></div><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><button id="allTypes">All types</button></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
 <div class="head"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><div id="list"></div></aside>
 <div class="mapwrap"><div id="map" aria-label="Rink locations"></div><div class="switch"><button aria-pressed="true">Overview</button><button aria-pressed="false" title="Requires internet">Street map</button><button aria-pressed="false" hidden>Satellite</button></div><span id="imageryDate" hidden></span><div class="controls"><button aria-label="Fit all results" title="Fit all results"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div></div></main>
 <script>__LEAFLET__</script>
@@ -78,7 +88,7 @@ switches.forEach((b,i)=>b.onclick=()=>mode(i))
 if(settings.cartoKey&&!settings.offline)mode(1)
 satellite?.on('error',()=>{if(map.hasLayer(satellite)){mode(0);notice('Satellite image unavailable. Showing the overview.')}})
 street.on('tileerror',()=>{if(map.hasLayer(street)){mode(0);notice('Street map unavailable. Showing the offline view.')}})
-let activePopup=null,status='All',type='',results=[],markers=[],selected=null
+let activePopup=null,status='All',results=[],markers=[],selected=null
 const layer=L.layerGroup().addTo(map),list=$('#list'),loc=r=>[r[4],r[5]],tag=r=>'<span class="tag '+r[2]+'"><i class="dot"></i>'+r[2]+'</span>'
 const types={Pleasure:'Pleasure',Pond:'Ponds',Indoor:'Indoor',Featured:settings.featuredLabel||'Featured'}
 const kind=r=>r[3]==='Pond'?'Pond':r[3]==='Indoor'?'Indoor':settings.featuredLabel&&r[3]===settings.featuredLabel?'Featured':'Pleasure'
@@ -88,7 +98,40 @@ const icons={Pleasure:skate,Pond:waves,
 const symbol=(t,cls='symbol')=>'<span class="'+cls+' '+t.toLowerCase()+'">'+icons[t]+'</span>'
 const labelFor=r=>({Indoor:'Indoor public skate',Pond:'Park pond rink',Featured:esc(types.Featured),Pleasure:'Pleasure rink · '+esc(r[3])})[kind(r)]
 const categories=Object.keys(types).filter(t=>data.some(r=>kind(r)===t))
-$('.types').classList.toggle('expanded',categories.length>2)
+const typeGroup=$('.types')
+typeGroup.classList.toggle('expanded',categories.length>2)
+let enabledTypes=new Set(categories), lastTypeClick=null
+function allTypes(){
+ lastTypeClick=null
+ enabledTypes=new Set(categories)
+ render()
+}
+$('#allTypes').onclick=allTypes
+// Keep each button mounted so the second click lands on the same element.
+for(const t of categories){
+ const b=document.createElement('button')
+ b.innerHTML=symbol(t)+esc(types[t])
+ b.title='Click to toggle. Double-click or double-tap for just this type or all types.'
+ b.dataset.kind=t
+ b.onclick=e=>{
+  const now=performance.now()
+  // Touch browsers may report both taps as separate single clicks.
+  const paired=lastTypeClick?.kind===t&&e.detail>0&&
+    (e.detail===2||now-lastTypeClick.time<350)
+  if(paired){
+   enabledTypes=new Set(lastTypeClick.wasOnly?categories:[t])
+   lastTypeClick=null
+  }else{
+   const wasOnly=enabledTypes.size===1&&enabledTypes.has(t)
+   lastTypeClick=e.detail>0?{kind:t,time:now,wasOnly}:null
+   if(wasOnly)enabledTypes=new Set(categories)
+   else if(enabledTypes.has(t))enabledTypes.delete(t)
+   else enabledTypes.add(t)
+  }
+  render()
+ }
+ typeGroup.append(b)
+}
 function scheduleStatus(meta,now){
  if(!meta?.start||now<meta.start||now>=meta.end)return 'Verify'
  return meta.slots.some(([a,b])=>a<=now&&now<b)?'Open':'Closed'
@@ -238,17 +281,18 @@ map.on('zoomend',draw).on('popupclose',()=>{selected=null;$('.active')?.classLis
 function render(keepView=false){
  const previous=list.scrollTop
  map.closePopup()
- results=data.filter(r=>(status==='All'||r[2]===status)&&(!type||kind(r)===type)).sort(compare)
+ results=data.filter(r=>(status==='All'||r[2]===status)&&enabledTypes.has(kind(r))).sort(compare)
  $('#count').textContent=results.length+' of '+data.length+' rinks'+(results.some(r=>!mapped(r))?' · '+results.filter(r=>!mapped(r)).length+' unpinned':'')
- $('.status').replaceChildren();$('.types').replaceChildren()
+ $('.status').replaceChildren()
  function btn(where,label,pressed,click){let b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',pressed);b.onclick=click;$(where).append(b)}
- for(let s of ['All','Open','Closed','Verify'])btn('.status',(s==='All'?'':'<i class="dot '+s+'"></i>')+s+' '+data.filter(r=>s==='All'||r[2]===s).length,status===s,()=>{status=s;render()})
- for(let t of categories)btn('.types',symbol(t)+esc(types[t]),type===t,()=>{type=type===t?'':t;render()})
+ for(let s of ['All','Open','Closed','Verify'])btn('.status',(s==='All'?'':'<i class="dot '+s+'"></i>')+s+' '+data.filter(r=>s==='All'||r[2]===s).length,status===s,()=>{lastTypeClick=null;status=s;render()})
+ for(const b of typeGroup.children)b.setAttribute('aria-pressed',enabledTypes.has(b.dataset.kind))
+ $('#allTypes').disabled=enabledTypes.size===categories.length
  list.innerHTML=results.length?'':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
  results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=symbol(kind(r),"symbol "+r[2])+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
-$('#reset').onclick=()=>{status='All';type='';render()}
+$('#reset').onclick=()=>{status='All';allTypes()}
 const controls=document.querySelectorAll('.controls button')
 controls[0].onclick=()=>{map.closePopup();fit()};controls[1].onclick=()=>map.zoomIn();controls[2].onclick=()=>map.zoomOut()
 map.on('resize',fit);render()
