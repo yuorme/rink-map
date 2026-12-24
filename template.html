@@ -70,6 +70,10 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
     </section>
     <section class="calAgenda" aria-labelledby="calDate">
       <h2 id="calDate" aria-live="polite"></h2>
+      <div class="calLocation">
+        <button id="calLocate">Use my location</button>
+        <span id="calLocationStatus" role="status">Straight-line distances</span>
+      </div>
       <div id="calEvents"></div>
     </section>
   </div>
@@ -221,19 +225,24 @@ function nearby(){
  const pins=results.filter(mapped).slice(0,5).map(loc)
  map.fitBounds([here,...pins],{paddingTopLeft:[45,74],paddingBottomRight:[58,53],maxZoom:15,animate:false})
 }
-function stopLocation(message='Sort by distance'){
+function locationStatus(message, calendarMessage=message){
+ locationText.textContent=message
+ window.dispatchEvent(new CustomEvent('rinklocation',{detail:calendarMessage}))
+}
+function stopLocation(message){
  generation++
  if(watch!==null)navigator.geolocation.clearWatch(watch)
  watch=null;here=null;dot?.remove();radius?.remove();dot=radius=null
  stopButton.hidden=true;near.querySelector('span').textContent='Near me'
- locationText.textContent=message
+ locationStatus(message||'Sort by distance',message||'Straight-line distances')
  render()
 }
 function updatePosition({coords}){
  const first=!here
  here=L.latLng(coords.latitude,coords.longitude)
  const outside=settings.bounds&&!L.latLngBounds(settings.bounds).contains(here)
- locationText.textContent=outside?'Outside map area':'Nearest first · ±'+Math.round(coords.accuracy)+' m'
+ const accuracy='±'+Math.round(coords.accuracy)+' m'
+ locationStatus(outside?'Outside map area':'Nearest first · '+accuracy,'Straight-line · '+accuracy)
  near.querySelector('span').textContent='Recenter'
  if(!dot){
   radius=L.circle(here,{radius:coords.accuracy,interactive:false,color:'#176aff',weight:1,opacity:.35,fillOpacity:.07}).addTo(map)
@@ -251,20 +260,21 @@ function updatePosition({coords}){
  })
  if(selected&&activePopup?.isOpen())activePopup.getElement().querySelector('.distance').innerHTML=distanceLabel(selected)
 }
-near.onclick=()=>{
+function startLocation(){
  if(here){map.closePopup();nearby();list.scrollTop=0;return}
  if(watch!==null)return
- if(!navigator.geolocation){notice('Location is unavailable. Open the HTTPS site in a browser with location services enabled.');return}
+ if(!navigator.geolocation){locationStatus('Location unavailable. Use HTTPS and enable location services.');return}
  const token=++generation
- stopButton.hidden=false;locationText.textContent='Finding your location…'
+ stopButton.hidden=false;locationStatus('Finding your location…')
  try{
   watch=navigator.geolocation.watchPosition(p=>{if(token===generation)updatePosition(p)},err=>{
    if(token!==generation)return
-   if(here&&err.code!==1){locationText.textContent='Last known location · Retrying…';return}
+   if(here&&err.code!==1){locationStatus('Last known location · Retrying…');return}
    stopLocation(err.code===1?'Allow location in site settings, then retry.':'Location unavailable. Try again.')
   },{enableHighAccuracy:true,timeout:20000,maximumAge:15000})
  }catch{stopLocation('Location unavailable. Check site settings.')}
 }
+near.onclick=startLocation
 stopButton.onclick=()=>stopLocation()
 window.addEventListener('pagehide',()=>{if(watch!==null)stopLocation()})
 function layout(rows,z=map.getZoom()){

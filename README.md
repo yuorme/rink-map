@@ -14,6 +14,8 @@ Indoor public skate times use the local session schedule. Open means a session i
 
 Select **Calendar** for indoor public skate sessions. Pick a day for the local times, venue links, registration notes and directions. Each day counts sessions, so two skates at the same arena count twice. Filter by region or rink and use **Today** to return to the current date. The calendar and map have separate filters.
 
+Choose **Use my location** in the daily agenda to show straight-line distances to each rink. Calendar and Map share one browser location session. Stopping it in either view clears distances in both. Sessions stay in time order.
+
 The five calendar colours distinguish regions. The map keeps its open, closed and verify colours. A rink without published session times stays on the map and has no calendar entry. A blank day means no sessions were listed in the available schedules.
 
 ## Quick start

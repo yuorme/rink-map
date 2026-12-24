@@ -16,6 +16,15 @@
  const fullDate=day=>format(day,{month:'long',weekday:'long',day:'numeric',year:'numeric'})
  const colour=region=>colours[region]||'#55687b'
  const cal=$('#calendar'),days=$('#calDays'),agenda=$('#calEvents'),rink=$('#calRink')
+ const locate=$('#calLocate')
+ const distanceFields=new Map()
+ locate.onclick=()=>watch===null?startLocation():stopLocation()
+ window.addEventListener('rinklocation',({detail})=>{
+  locate.textContent=stopButton.hidden?'Use my location':'Stop location'
+  const status=$('#calLocationStatus')
+  if(status.textContent!==detail)status.textContent=detail
+  for(const [field,r] of distanceFields)field.innerHTML=distanceLabel(r)
+ })
  const all='All regions'
  let region=all, previousToday=today(), selectedDay=previousToday, events=sessions
  function matching(){
@@ -95,14 +104,16 @@
   days.replaceChildren(cells)
   if(focusDay)days.querySelector('[aria-pressed=true]').focus({preventScroll:true})
   $('#calDate').textContent=fullDate(selectedDay)
+  distanceFields.clear()
   agenda.replaceChildren()
   for(const event of byDay.get(selectedDay)||[]){
    const {r,hours,region,start,end}=event
    const card=document.createElement('article')
    card.style.setProperty('--region',colour(region))
    card.innerHTML='<div class="calLine"><strong>'+esc(hours)+'</strong><span class="calState"></span></div>'+
-     '<h3>'+esc(r[0])+'</h3><div class="calPlace"><strong>'+esc(region)+'</strong> · '+esc(r[1])+'</div>'+
+     '<h3>'+esc(r[0])+'</h3><div class="calPlace"><span class="distance">'+distanceLabel(r)+'</span><strong>'+esc(region)+'</strong> · '+esc(r[1])+'</div>'+
      (r[6]?'<p>'+esc(r[6])+'</p>':'')+'<div class="calLinks"></div>'
+   distanceFields.set(card.querySelector('.distance'),r)
    card.dataset.start=start
    card.dataset.end=end
    for(const [title,url] of [['Venue schedule',r[8].source],['Google Maps',r[7]]]){
