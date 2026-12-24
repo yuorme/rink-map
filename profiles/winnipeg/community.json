@@ -1,0 +1,44 @@
+[
+  {
+    "name": "South Winnipeg · Waverley Heights",
+    "address": "1885 Chancellor Dr",
+    "point": [49.80955, -97.16074],
+    "note": "Three outdoor hockey rinks. Confirm public ice times and conditions with Waverley at 204-269-7000.",
+    "source": "https://swcc1.ca/about/"
+  },
+  {
+    "name": "Corydon · Crescentwood",
+    "address": "1170 Corydon Ave",
+    "point": [49.86444, -97.17000],
+    "note": "Outdoor ice includes a pleasure rink. Confirm conditions before visiting.",
+    "source": "https://corydoncc.com/programs/family-activities/public-skating/"
+  },
+  {
+    "name": "Corydon · Sir John Franklin",
+    "address": "1 Sir John Franklin Rd",
+    "point": [49.86505, -97.19674],
+    "note": "Community centre outdoor rinks. Sir John Franklin Park on Wellington Crescent is a separate location.",
+    "source": "https://corydoncc.com/programs/family-activities/public-skating/"
+  },
+  {
+    "name": "Maples · Elwick",
+    "address": "44 Maberley Rd",
+    "point": [49.945923, -97.165726],
+    "note": "Seasonal outdoor rink. Confirm ice conditions and public access.",
+    "source": "https://maplescc.ca/about-us/"
+  },
+  {
+    "name": "Varsity View · Laxdal",
+    "address": "315 Laxdal Rd",
+    "point": [49.86439, -97.25830],
+    "note": "Outdoor rinks at the Laxdal site. Confirm public ice times before visiting.",
+    "source": "https://varsityview.org/contact-us/"
+  },
+  {
+    "name": "Kirkfield Westwood · McBey",
+    "address": "3160 McBey Ave",
+    "point": [49.87716, -97.28747],
+    "note": "The centre has warned of unsafe outdoor ice. Stay off the ice unless the centre confirms reopening.",
+    "source": "https://kirkfieldwestwood.com/"
+  }
+]

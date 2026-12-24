@@ -36,6 +36,11 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 .leaflet-popup-content .session{font-size:13px;font-weight:600}
 @media(max-width:720px){.mapwrap:has(.leaflet-popup) .switch{visibility:hidden}.types.expanded{grid-template-columns:repeat(4,1fr);gap:4px}.types.expanded button{gap:3px;font-size:11px}.types.expanded .symbol{width:18px;height:18px}.types.expanded svg{width:14px;height:14px}}
 @media(max-width:359px){.types.expanded .symbol{display:none}}
+.types.expanded.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.types.expanded.five button{flex-direction:column;height:60px;font-size:11px;gap:5px;min-width:0}
+@media(max-width:720px){.types.expanded.five button{height:46px;gap:3px}}
+@media(max-width:385px){.types.expanded.five button{font-size:10px}.types.expanded.five{gap:2px}}
+@media(max-width:359px){.types.expanded.five button{height:32px;font-size:9px}}
 </style>
 <header><div class="brand"><span class="logo"></span>__TITLE__</div><div class="tools"><span>Snapshot · __DATE__</span><a target="_blank" rel="noopener" href="__SOURCE__">Source updates →</a></div></header>
 <div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">This snapshot is over 48 hours old. Check Source updates before skating.</div><main><aside><div class="filters"><div class="row"><button id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" hidden>Stop</button></div><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><button id="allTypes">All types</button></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
@@ -90,17 +95,23 @@ satellite?.on('error',()=>{if(map.hasLayer(satellite)){mode(0);notice('Satellite
 street.on('tileerror',()=>{if(map.hasLayer(street)){mode(0);notice('Street map unavailable. Showing the offline view.')}})
 let activePopup=null,status='All',results=[],markers=[],selected=null
 const layer=L.layerGroup().addTo(map),list=$('#list'),loc=r=>[r[4],r[5]],tag=r=>'<span class="tag '+r[2]+'"><i class="dot"></i>'+r[2]+'</span>'
-const types={Pleasure:'Pleasure',Pond:'Ponds',Indoor:'Indoor',Featured:settings.featuredLabel||'Featured'}
-const kind=r=>r[3]==='Pond'?'Pond':r[3]==='Indoor'?'Indoor':settings.featuredLabel&&r[3]===settings.featuredLabel?'Featured':'Pleasure'
+const types={Pleasure:'Pleasure',Pond:'Ponds',Indoor:'Indoor',Featured:settings.featuredLabel||'Featured',Community:'Community'}
+const kind=r=>r[3]==='Community'?'Community':r[3]==='Pond'?'Pond':r[3]==='Indoor'?'Indoor':settings.featuredLabel&&r[3]===settings.featuredLabel?'Featured':'Pleasure'
 const icons={Pleasure:skate,Pond:waves,
+ Community:'<svg viewBox="0 0 24 24"><path d="M12 2 5 11h4l-6 6h18l-6-6h4zM12 17v5"/></svg>',
  Indoor:'<svg viewBox="0 0 24 24"><path d="M2 10l10-7 10 7M4 10v10h16V10M8 20v-7h8v7"/></svg>',
  Featured:'<svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>'}
 const symbol=(t,cls='symbol')=>'<span class="'+cls+' '+t.toLowerCase()+'">'+icons[t]+'</span>'
-const labelFor=r=>({Indoor:'Indoor public skate',Pond:'Park pond rink',Featured:esc(types.Featured),Pleasure:'Pleasure rink · '+esc(r[3])})[kind(r)]
+const labelFor=r=>({Community:'Community outdoor',Indoor:'Indoor public skate',Pond:'Park pond rink',Featured:esc(types.Featured),Pleasure:'Pleasure rink · '+esc(r[3])})[kind(r)]
 const categories=Object.keys(types).filter(t=>data.some(r=>kind(r)===t))
 const typeGroup=$('.types')
 typeGroup.classList.toggle('expanded',categories.length>2)
-let enabledTypes=new Set(categories), lastTypeClick=null
+typeGroup.classList.toggle('five',categories.length===5)
+let enabledTypes=new Set(categories), lastTypeClick=null, typeTimer
+function updateTypeButtons(){
+ for(const b of typeGroup.children)b.setAttribute('aria-pressed',enabledTypes.has(b.dataset.kind))
+ $('#allTypes').disabled=enabledTypes.size===categories.length
+}
 function allTypes(){
  lastTypeClick=null
  enabledTypes=new Set(categories)
@@ -114,10 +125,12 @@ for(const t of categories){
  b.title='Click to toggle. Double-click or double-tap for just this type or all types.'
  b.dataset.kind=t
  b.onclick=e=>{
+  clearTimeout(typeTimer)
+  const touch=e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents
   const now=performance.now()
   // Touch browsers may report both taps as separate single clicks.
   const paired=lastTypeClick?.kind===t&&e.detail>0&&
-    (e.detail===2||now-lastTypeClick.time<350)
+    (e.detail===2||now-lastTypeClick.time<(touch?450:350))
   if(paired){
    enabledTypes=new Set(lastTypeClick.wasOnly?categories:[t])
    lastTypeClick=null
@@ -128,7 +141,11 @@ for(const t of categories){
    else if(enabledTypes.has(t))enabledTypes.delete(t)
    else enabledTypes.add(t)
   }
-  render()
+  // Avoid redrawing the map between two rapid taps.
+  if(touch&&!paired){
+   updateTypeButtons()
+   typeTimer=setTimeout(()=>render(),320)
+  }else render()
  }
  typeGroup.append(b)
 }
@@ -155,7 +172,7 @@ function session(r){
 }
 function links(r){
  const link=r[8]?.source
- return link?.startsWith('https://')?'<a class="schedule" target="_blank" rel="noopener" href="'+encodeURI(link)+'">'+(kind(r)==='Indoor'?'Check public skating':'Check ice conditions')+' →</a>':''
+ return link?.startsWith('https://')?'<a class="schedule" target="_blank" rel="noopener" href="'+encodeURI(link)+'">'+(kind(r)==='Indoor'?'Check public skating':kind(r)==='Community'?'Centre information':'Check ice conditions')+' →</a>':''
 }
 refreshSessions()
 const mapped=r=>Number.isFinite(r[4])&&Number.isFinite(r[5])
@@ -279,6 +296,7 @@ function select(r,focus){
 }
 map.on('zoomend',draw).on('popupclose',()=>{selected=null;$('.active')?.classList.remove('active');$('.chosen')?.classList.remove('chosen')})
 function render(keepView=false){
+ clearTimeout(typeTimer)
  const previous=list.scrollTop
  map.closePopup()
  results=data.filter(r=>(status==='All'||r[2]===status)&&enabledTypes.has(kind(r))).sort(compare)
@@ -286,8 +304,7 @@ function render(keepView=false){
  $('.status').replaceChildren()
  function btn(where,label,pressed,click){let b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',pressed);b.onclick=click;$(where).append(b)}
  for(let s of ['All','Open','Closed','Verify'])btn('.status',(s==='All'?'':'<i class="dot '+s+'"></i>')+s+' '+data.filter(r=>s==='All'||r[2]===s).length,status===s,()=>{lastTypeClick=null;status=s;render()})
- for(const b of typeGroup.children)b.setAttribute('aria-pressed',enabledTypes.has(b.dataset.kind))
- $('#allTypes').disabled=enabledTypes.size===categories.length
+ updateTypeButtons()
  list.innerHTML=results.length?'':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
  results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=symbol(kind(r),"symbol "+r[2])+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()

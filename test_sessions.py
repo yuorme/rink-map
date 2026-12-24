@@ -1,8 +1,9 @@
 import unittest
 from datetime import datetime
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from profiles.winnipeg.extras import conditions, dakota, scheduled_status, sessions
+from profiles.winnipeg.extras import conditions, dakota, listings, scheduled_status, sessions
 
 
 class SessionTests(unittest.TestCase):
@@ -28,6 +29,14 @@ class SessionTests(unittest.TestCase):
         <li>Other</li></ul>"""
         self.assertEqual(conditions(page), {'canopy':'Open','stage':'Closed','other':'Verify'})
         self.assertEqual(conditions(''), {})
+
+    @patch('profiles.winnipeg.extras.optional_page', return_value='')
+    def test_distinct_south_winnipeg_sites(self, page):
+        sites = {r[1]: r for r in listings(datetime.now(ZoneInfo('America/Winnipeg')))
+                 if r[0].startswith('South Winnipeg')}
+        self.assertEqual(sites['1885 Chancellor Dr'][2:4], ('Verify', 'Community'))
+        self.assertEqual(sites['666 Silverstone Ave'][3], 'Indoor')
+        self.assertNotEqual(sites['1885 Chancellor Dr'][4:6], sites['666 Silverstone Ave'][4:6])
 
     def test_winter_rollover(self):
         page = """<table><tr><td>Saturday, Jan 2</td><td>South Rink</td>
