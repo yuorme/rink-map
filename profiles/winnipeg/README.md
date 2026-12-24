@@ -22,3 +22,11 @@ The following GDAL commands reproduce the crop from the linked TCI.tif. Update t
 
     gdalwarp -t_srs EPSG:3857 -te_srs EPSG:4326 -te -97.56 49.6 -96.72 50.15 -ts 4800 0 -r bilinear TCI.tif satellite.tif
     gdal_translate -of WEBP -co QUALITY=77 satellite.tif satellite.webp
+
+## Indoor public skating and The Forks
+
+The [City public skating schedule](https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating) and venue links in indoor.json supply the 2026–27 schedules. These are curated public sessions, not building hours, league bookings, stick-and-puck or members-only skates. Some community arenas have no published times. They remain visible with Verify. The indoor markers use civic addresses and may represent a building or complex rather than the ice entrance.
+
+Most schedules need seasonal updates in indoor.json. Weekly windows use local 24-hour times and English three-letter weekdays. Special dates replace weekly hours. Skip dates cancel them. The start and end dates bound the period for which the schedule can be used. Outside that period the map shows Verify. The browser checks the current time every 15 seconds and when the tab becomes visible. JSON status is the build-time value. Session details contain start and end timestamps in milliseconds and a local display label.
+
+The daily build also reads [Dakota public skating](https://dakotacc.com/drop-in/public-skating/) and [The Forks conditions](https://www.theforks.com/events/skating-trail-and-park-conditions). The two approximate Forks pins use separate rink indicators. Neither represents the river trail. If either page cannot be read, the affected listings show Verify. Late cancellations, capacity limits, closures and added sessions may differ from the map. Check with the venue before travelling.

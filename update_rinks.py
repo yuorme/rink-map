@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 from common import fetch
 
 ROOT = Path(__file__).resolve().parent
-COLUMNS = ('name', 'address', 'status', 'area', 'latitude', 'longitude', 'note', 'google_maps')
+COLUMNS = ('name', 'address', 'status', 'area', 'latitude', 'longitude', 'note', 'google_maps', 'details')
 
 
 def read(path):
@@ -132,6 +132,10 @@ def generate(profile, output):
     stamp = datetime.now(ZoneInfo(cfg['timezone']))
     rows = (from_provider(folder, text) if (folder/'provider.py').exists()
             else from_json(text, cfg['locality']))
+    if (folder/'extras.py').exists():
+        extras = import_module(f'profiles.{profile}.extras')
+        for *fields, details in extras.listings(stamp):
+            rows.append(record(*fields, cfg['locality']) + [details])
     write_site(folder, rows, stamp, output)
 
 

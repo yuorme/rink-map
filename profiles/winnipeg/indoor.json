@@ -1,0 +1,433 @@
+[
+  {
+    "name": "Ab McDonald Arena",
+    "address": "2055 Ness Ave",
+    "point": [
+      49.886104,
+      -97.234317
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-13",
+    "weekly": {
+      "Mon": "11:00-12:00",
+      "Sat": "14:15-15:15"
+    },
+    "skip": [
+      "2026-12-26",
+      "2027-01-02",
+      "2027-02-15"
+    ],
+    "special": {
+      "2026-12-21": "11:00-13:00",
+      "2026-12-28": "11:00-13:00"
+    }
+  },
+  {
+    "name": "Bertrand Arena",
+    "address": "294 Bertrand St",
+    "point": [
+      49.883525,
+      -97.114604
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-13",
+    "weekly": {
+      "Tue": "18:45-19:45",
+      "Sat": "12:45-13:45"
+    },
+    "skip": [
+      "2026-12-19",
+      "2026-12-22",
+      "2026-12-26",
+      "2026-12-29",
+      "2027-01-02"
+    ]
+  },
+  {
+    "name": "Billy Mosienko Arena",
+    "address": "709 Keewatin St",
+    "point": [
+      49.934731,
+      -97.194477
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "14:45-15:45"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03"
+    ]
+  },
+  {
+    "name": "Century Arena",
+    "address": "1377 Clarence Ave",
+    "point": [
+      49.831511,
+      -97.168899
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-08",
+    "weekly": {
+      "Mon": "19:15-20:15"
+    },
+    "skip": [
+      "2026-12-21",
+      "2026-12-28",
+      "2027-02-15"
+    ]
+  },
+  {
+    "name": "Charles A. Barbour Arena",
+    "address": "500 Nathaniel St",
+    "point": [
+      49.855374,
+      -97.168797
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "note": "No confirmed drop-in public skate. Check before travelling."
+  },
+  {
+    "name": "Charlie Gardiner Arena",
+    "address": "799 Logan Ave",
+    "point": [
+      49.910198,
+      -97.157479
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-13",
+    "weekly": {
+      "Sat": "12:30-13:30"
+    },
+    "skip": [
+      "2026-12-19",
+      "2026-12-26",
+      "2027-01-02"
+    ]
+  },
+  {
+    "name": "Eric Coy Arena",
+    "address": "535 Oakdale Dr",
+    "point": [
+      49.857648,
+      -97.270218
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "14:15-15:15",
+      "Wed": "18:45-19:45"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03",
+      "2026-12-23",
+      "2026-12-30"
+    ]
+  },
+  {
+    "name": "Maginot Arena",
+    "address": "910 Maginot St",
+    "point": [
+      49.872685,
+      -97.080223
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-11",
+    "weekly": {
+      "Thu": "18:30-19:30"
+    },
+    "skip": [
+      "2026-12-24",
+      "2026-12-31"
+    ]
+  },
+  {
+    "name": "River East Arena",
+    "address": "1410 Rothesay St",
+    "point": [
+      49.943975,
+      -97.077005
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-13",
+    "weekly": {
+      "Fri": "17:45-18:45",
+      "Sat": "11:45-12:45"
+    },
+    "skip": [
+      "2026-12-25",
+      "2026-12-26",
+      "2027-01-01",
+      "2027-01-02"
+    ]
+  },
+  {
+    "name": "Sam Southern Arena",
+    "address": "625 Osborne St",
+    "point": [
+      49.863405,
+      -97.135018
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "15:00-16:00",
+      "Wed": "11:00-12:00"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03",
+      "2026-12-23",
+      "2026-12-30"
+    ]
+  },
+  {
+    "name": "Sargent Park Arena",
+    "address": "1111 Wall St",
+    "point": [
+      49.899344,
+      -97.180798
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "12:00-13:00"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03"
+    ]
+  },
+  {
+    "name": "Terry Sawchuk Arena",
+    "address": "901 Kimberly Ave",
+    "point": [
+      49.917442,
+      -97.071009
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "note": "The City reported a temporary closure on Dec 23. Check for reopening.",
+    "start": "2026-12-23",
+    "end": "2026-12-31",
+    "weekly": {},
+    "skip": [],
+    "closed": true
+  },
+  {
+    "name": "Gateway Recreation Centre",
+    "address": "1717 Gateway Rd",
+    "point": [
+      49.945597,
+      -97.047261
+    ],
+    "url": "https://gatewayrec.com/general-information/public-skating/",
+    "start": "2026-10-11",
+    "end": "2027-02-21",
+    "weekly": {
+      "Sun": "15:00-16:30"
+    },
+    "skip": [
+      "2026-12-27"
+    ],
+    "special": {
+      "2026-12-06": "10:00-11:00"
+    }
+  },
+  {
+    "name": "Southdale Community Centre",
+    "address": "254 Lakewood Blvd",
+    "point": [
+      49.845976,
+      -97.077857
+    ],
+    "url": "https://southdale.ca/public-skating/",
+    "note": "East rink. Members-only sessions excluded.",
+    "start": "2026-10-17",
+    "end": "2027-02-28",
+    "weekly": {
+      "Sat": "15:30-16:30",
+      "Sun": "15:30-16:30"
+    },
+    "skip": [
+      "2026-10-31",
+      "2026-11-15",
+      "2027-01-16",
+      "2027-02-14"
+    ]
+  },
+  {
+    "name": "Corydon Community Centre · River Heights",
+    "address": "1370 Grosvenor Ave",
+    "point": [
+      49.8654,
+      -97.181634
+    ],
+    "url": "https://corydoncc.com/programs/family-activities/public-skating/",
+    "note": "Supervised lap skating.",
+    "start": "2026-11-01",
+    "end": "2027-03-07",
+    "weekly": {
+      "Sun": "14:40-15:40"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-31"
+    ]
+  },
+  {
+    "name": "Transcona East End Community Club",
+    "address": "517 Pandora Ave E",
+    "point": [
+      49.894472,
+      -96.991389
+    ],
+    "url": "https://eastendarena.ca/public_skating",
+    "note": "Winter sessions start Jan 10. Check the event calendar for changes.",
+    "start": "2026-12-14",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "13:30-14:30"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03",
+      "2027-01-17",
+      "2027-02-14"
+    ]
+  },
+  {
+    "name": "West Kildonan Memorial Community Centre",
+    "address": "346 Perth Ave",
+    "point": [
+      49.937239,
+      -97.126506
+    ],
+    "url": "https://www.wkmcc.com/events",
+    "note": "Public skating cancelled for the season during repairs.",
+    "start": "2026-12-01",
+    "end": "2027-03-31",
+    "weekly": {},
+    "skip": [],
+    "closed": true
+  },
+  {
+    "name": "Dakota Community Centre",
+    "address": "1188 Dakota St",
+    "point": [
+      49.819187,
+      -97.101309
+    ],
+    "url": "https://dakotacc.com/drop-in/public-skating/",
+    "note": "Registration required. Confirm availability before visiting."
+  },
+  {
+    "name": "Seven Oaks Arena · Garden City",
+    "address": "745 Kingsbury Ave",
+    "point": [
+      49.948391,
+      -97.138817
+    ],
+    "url": "https://www.gardencitycc.com/arena/publicskating",
+    "note": "The centre adds sessions regularly. Check for changes.",
+    "start": "2026-12-23",
+    "end": "2027-01-02",
+    "weekly": {},
+    "skip": [],
+    "special": {
+      "2026-12-23": "13:30-15:30",
+      "2027-01-02": "10:30-12:00"
+    }
+  },
+  {
+    "name": "Maples Community Centre",
+    "address": "434 Adsum Dr",
+    "point": [
+      49.95357,
+      -97.174962
+    ],
+    "url": "https://maplescc.ca/2026/10/public-skate-stick-and-puck-is-back/",
+    "note": "Thursdays 3:30–4:30 pm except Dec 24 and 31. Confirm season dates.",
+    "start": "2026-12-23",
+    "end": "2026-12-31",
+    "weekly": {
+      "Thu": "15:30-16:30"
+    },
+    "skip": [
+      "2026-12-24",
+      "2026-12-31"
+    ]
+  },
+  {
+    "name": "St. Norbert Community Centre",
+    "address": "3450 Pembina Hwy",
+    "point": [
+      49.768569,
+      -97.154891
+    ],
+    "url": "https://www.stnorbertcc.ca/",
+    "note": "Sunday 2:45–3:45 pm advertised. Confirm season and holiday dates."
+  },
+  {
+    "name": "Kirkfield Westwood · Keith Bodley Arena",
+    "address": "165 Sansome Ave",
+    "point": [
+      49.87618,
+      -97.303696
+    ],
+    "url": "https://kirkfieldwestwood.com/ice/"
+  },
+  {
+    "name": "Glenwood Community Centre",
+    "address": "27 Overton St",
+    "point": [
+      49.865718,
+      -97.108615
+    ],
+    "url": "https://www.glenwoodcommunitycentre.com/"
+  },
+  {
+    "name": "South Winnipeg · Richmond Kings",
+    "address": "666 Silverstone Ave",
+    "point": [
+      49.799012,
+      -97.136631
+    ],
+    "url": "https://swcc1.ca/about/"
+  },
+  {
+    "name": "Varsity View Sportsplex",
+    "address": "4230 Ridgewood Ave",
+    "point": [
+      49.84296,
+      -97.270942
+    ],
+    "url": "https://varsityview.org/"
+  },
+  {
+    "name": "Notre Dame Recreational Centre",
+    "address": "271 Avenue de la Cathédrale",
+    "point": [
+      49.891071,
+      -97.116679
+    ],
+    "url": "https://www.ndrc.ca/contact-us"
+  }
+]

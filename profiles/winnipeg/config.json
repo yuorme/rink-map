@@ -155,6 +155,10 @@
     [
       "St. Vital Park Duck Pond",
       "St. Vital Park · Parking Lot"
+    ],
+    [
+      "The Forks · Rink Under the Canopy",
+      "The Forks · Rink at CN Stage"
     ]
   ],
   "satellite": {
@@ -170,5 +174,6 @@
     ],
     "date": "Sep 21, 2026",
     "credits": "Contains modified <a href=\"https://dataspace.copernicus.eu/\">Copernicus Sentinel data</a> 2026"
-  }
+  },
+  "featuredLabel": "The Forks"
 }
