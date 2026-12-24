@@ -1,0 +1,28 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+import json
+
+from update_rinks import generate, from_json, inline
+
+
+class MapTests(unittest.TestCase):
+    def test_demo(self):
+        with TemporaryDirectory() as d:
+            generate('demo', Path(d))
+            page = (Path(d)/'index.html').read_text(encoding='utf-8')
+            self.assertIn('Demo Rink Map', page)
+            self.assertNotIn('Winnipeg', page)
+            self.assertNotIn('__RINKS__', page)
+            rows = json.loads((Path(d)/'rinks.json').read_text())['rinks']
+            self.assertEqual(len(rows), 3)
+
+    def test_untrusted_text(self):
+        row = from_json('[{"name":"</script>","status":"unexpected"}]', 'Here')[0]
+        self.assertEqual(row[2], 'Verify')
+        self.assertNotIn('</script>', inline(row))
+        self.assertIn('%3C%2Fscript%3E', row[7])
+
+    def test_partial_point(self):
+        with self.assertRaises(ValueError):
+            from_json('[{"name":"A","latitude":50}]', 'Here')

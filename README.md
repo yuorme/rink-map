@@ -1,0 +1,52 @@
+# rink-map
+
+Build a searchable skating map from a local JSON file, a public JSON feed or a custom importer. Each build produces a standalone HTML file and a JSON snapshot. There is no server to maintain.
+
+Open rinks have green icons, closed rinks have red icons and uncertain listings use amber. Written labels show the same information. Pond listings use a diamond. Search by address or name, filter by status and rink type, or follow a Google Maps link. A rink without coordinates stays in the list with a search link.
+
+## Quick start
+
+Use Python 3.12 with time zone data installed. On Windows, install tzdata if needed.
+
+    python -m pip install -r requirements.txt
+    python update_rinks.py --profile demo
+    python -m unittest -v
+
+Open `site/index.html`. The demo contains fictional listings. Run `python update_rinks.py` to build the active profile from `profile.txt`. The included default is [Winnipeg](profiles/winnipeg/README.md).
+
+## Map another community
+
+1. Copy `profiles/demo` into a new folder under `profiles`. Use a lowercase name such as `north_lake`.
+2. Edit `config.json`. Set the title, IANA timezone, locality for Google searches and map center as [latitude, longitude]. Remove the fictional labels or replace them with [text, latitude, longitude] entries.
+3. Supply `rinks.json` locally or set `source` in the configuration to a public HTTPS JSON URL. The feed can be an array or an object with a `rinks` array. Use a source you have permission to republish.
+4. Run `python update_rinks.py --profile north_lake`. To make this the published profile, put its folder name in `profile.txt` and adjust the schedule timezone in `.github/workflows/pages.yml`.
+
+Example listing
+
+```json
+{
+  "name": "Example Pond",
+  "address": "1 Example Road",
+  "type": "pond",
+  "status": "Open",
+  "latitude": 45.42,
+  "longitude": -75.69,
+  "note": "Fictional example"
+}
+```
+
+Only the name is required. Provide both coordinates or neither. Status accepts Open, Closed or Verify. Unknown values become Verify. Omit type for pleasure rinks and optionally provide an area. The value Pond is reserved. Keep any existing source attribution in your profile.
+
+For HTML or custom data, add a trusted `provider.py` to your profile. Implement `parse(text)` yielding [name, address, status, area, note], `key(text)` for location matching and `geocode(address)` returning (latitude, longitude) or None. Optional `locations.json` rows are [name, address, latitude, longitude, note]. A profile can also specify pairs of nearby names to preserve their relative direction at low zoom.
+
+Profiles without offline geometry use online street tiles by default. The list, pins and configured labels still work offline. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
+
+## GitHub Pages
+
+Select GitHub Actions in Settings → Pages. Push to main or run **Refresh rink-map** from Actions. The workflow runs tests and builds the active profile before deploying only `site/`. Scheduled builds run at 8 am in the workflow timezone. Scheduled jobs can be delayed and GitHub may disable them after 60 days of public repository inactivity.
+
+The timestamp records the build's source check. A failed fetch or build leaves the last successful deployment in place. A warning appears after 48 hours. Always check local ice conditions.
+
+## License
+
+Original code is available under the [MIT License](LICENSE). Leaflet 1.9.4 retains its [BSD license](vendor/Leaflet-LICENSE). Map tiles, datasets and third-party source material retain their own terms. Street tiles are provided by CARTO with OpenStreetMap data. Preserve the map credits and see each profile for data attribution.

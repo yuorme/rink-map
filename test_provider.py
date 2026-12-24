@@ -1,0 +1,46 @@
+import unittest
+from unittest.mock import patch
+from profiles.winnipeg.provider import geocode
+from update_rinks import from_provider, ROOT
+
+
+def build(html, lookup=geocode):
+    return from_provider(ROOT/'profiles/winnipeg', html, lookup)
+
+
+PAGE = """<h2>Park skating ponds</h2>
+<p>St. Vital Park Duck Pond <span class="english">Open</span><br>190 River Rd.</p>
+<p>The St Vital Duck Pond Rink is not open yet.</p>
+<h2>Pleasure rinks</h2><h3>East area</h3><table>
+<tr><td>Archambault Park</td><td>224 Rutledge Cres</td><td>Open</td></tr>
+{new}</table>"""
+NEW = '<tr><td>Test Rink</td><td>510 Main St</td><td>Closed</td></tr>'
+
+
+class Tests(unittest.TestCase):
+    def test_changes(self):
+        before = build(PAGE.format(new=''))
+        self.assertEqual(before[0][2], 'Verify')
+        self.assertEqual(before[1][4], 49.919821)
+        after = build(PAGE.format(new=NEW).replace('Open','Closed'), lambda _: (49.9,-97.14))
+        self.assertEqual(len(after), 3)
+        self.assertEqual(after[1][2], 'Closed')
+        self.assertIn('49.9%2C-97.14', after[2][7])
+        self.assertEqual([r[0] for r in before], [r[0] for r in after[:2]])
+
+    def test_unknown(self):
+        rows = build(PAGE.format(new=NEW), lambda _: None)
+        self.assertIsNone(rows[-1][4])
+        self.assertIn('Test%20Rink', rows[-1][7])
+
+    def test_bad_source(self):
+        with self.assertRaises(ValueError):
+            build('<h1>Service unavailable</h1>')
+
+    @patch('profiles.winnipeg.provider.fetch', side_effect=TimeoutError)
+    def test_lookup_outage(self, fetch):
+        self.assertIsNone(geocode('123 Example St'))
+
+    @patch('profiles.winnipeg.provider.fetch', return_value='[{"point":{"coordinates":[-97,49.9]}},{"point":{"coordinates":[-97.1,49.8]}}]')
+    def test_ambiguous(self, fetch):
+        self.assertIsNone(geocode('123 Example St'))

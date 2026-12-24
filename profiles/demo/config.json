@@ -1,0 +1,7 @@
+{
+  "title": "Demo Rink Map",
+  "timezone": "America/Toronto",
+  "locality": "Ottawa, ON, Canada",
+  "center": [45.42, -75.69],
+  "labels": [["DEMO", 45.42, -75.69]]
+}

@@ -1,0 +1,5 @@
+[
+  {"name":"Example Oval","address":"Fictional listing","status":"Open","area":"Central","latitude":45.426,"longitude":-75.697},
+  {"name":"Example Lagoon","address":"Fictional listing","status":"Closed","type":"pond","latitude":45.414,"longitude":-75.68},
+  {"name":"Example Park","address":"Fictional listing","status":"Verify","area":"West"}
+]

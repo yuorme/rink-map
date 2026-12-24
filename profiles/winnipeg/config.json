@@ -1,0 +1,160 @@
+{
+  "title": "Winnipeg Skate Map",
+  "source": "https://legacy.winnipeg.ca/publicworks/parksOpenSpace/ThingsToDo/PleasureRinks.stm",
+  "timezone": "America/Winnipeg",
+  "locality": "Winnipeg, MB, Canada",
+  "center": [
+    49.89,
+    -97.14
+  ],
+  "zoom": 11,
+  "minZoom": 10,
+  "bounds": [
+    [
+      49.58,
+      -97.85
+    ],
+    [
+      50.2,
+      -96.45
+    ]
+  ],
+  "origin": [
+    3850240,
+    5693440
+  ],
+  "labels": [
+    [
+      "WINNIPEG",
+      49.886,
+      -97.133
+    ],
+    [
+      "ST. JAMES",
+      49.885,
+      -97.258
+    ],
+    [
+      "TRANSCONA",
+      49.902,
+      -97.001
+    ],
+    [
+      "ST. BONIFACE",
+      49.87,
+      -97.091
+    ],
+    [
+      "RIVER HEIGHTS",
+      49.863,
+      -97.202
+    ],
+    [
+      "ST. VITAL",
+      49.845,
+      -97.093
+    ],
+    [
+      "FORT GARRY",
+      49.838,
+      -97.185
+    ],
+    [
+      "NORTH END",
+      49.924,
+      -97.144
+    ],
+    [
+      "EAST KILDONAN",
+      49.925,
+      -97.08
+    ],
+    [
+      "WEST KILDONAN",
+      49.954,
+      -97.13
+    ],
+    [
+      "THE MAPLES",
+      49.951,
+      -97.188
+    ],
+    [
+      "ASSINIBOIA",
+      49.889,
+      -97.332
+    ],
+    [
+      "ST. NORBERT",
+      49.763,
+      -97.136
+    ],
+    [
+      "FORT RICHMOND",
+      49.795,
+      -97.144
+    ],
+    [
+      "BRIDGWATER",
+      49.807,
+      -97.197
+    ],
+    [
+      "SAGE CREEK",
+      49.826,
+      -97.041
+    ],
+    [
+      "TUXEDO",
+      49.852,
+      -97.242
+    ],
+    [
+      "CHARLESWOOD",
+      49.854,
+      -97.306
+    ],
+    [
+      "AIRPORT",
+      49.912,
+      -97.234
+    ],
+    [
+      "INKSTER",
+      49.933,
+      -97.19
+    ],
+    [
+      "SOUTHDALE",
+      49.854,
+      -97.064
+    ],
+    [
+      "ISLAND LAKES",
+      49.835,
+      -97.069
+    ],
+    [
+      "RIVER PARK SOUTH",
+      49.806,
+      -97.097
+    ],
+    [
+      "ST. MARY’S RD",
+      49.822,
+      -97.112
+    ],
+    [
+      "PEMBINA HWY",
+      49.81,
+      -97.15
+    ]
+  ],
+  "credits": "<a href=\"https://data.winnipeg.ca/\" target=\"_blank\">City of Winnipeg Open Data</a> · <a href=\"https://openfreemap.org/\">OpenFreeMap</a> © <a href=\"https://osm.org/copyright\">OpenStreetMap contributors</a>",
+  "pairs": [
+    [
+      "St. Vital Park Duck Pond",
+      "St. Vital Park · Parking Lot"
+    ]
+  ]
+}
