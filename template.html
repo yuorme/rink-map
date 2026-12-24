@@ -42,11 +42,12 @@ overview.createTile=({x,y,z})=>{
  return c
 }
 overview.addTo(map)
-const street=L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{attribution:'© <a href="https://carto.com/attributions">CARTO</a>',maxZoom:18})
+const street=L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key='+encodeURIComponent(settings.cartoKey),{attribution:'© <a href="https://carto.com/attributions">CARTO</a>',maxZoom:18})
 let switches=document.querySelectorAll('.switch button')
 function mode(i){switches.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));if(i){street.addTo(map);}else street.remove()}
 switches.forEach((b,i)=>b.onclick=()=>mode(i))
-if(!settings.offline)mode(1)
+if(!settings.cartoKey) $('.switch').hidden=true
+else if(!settings.offline)mode(1)
 street.on('tileerror',()=>{if(map.hasLayer(street)){mode(0);notice('Street map unavailable. Showing the offline view.')}})
 let activePopup=null,status='All',type='',results=[],markers=[],selected=null
 const layer=L.layerGroup().addTo(map),list=$('#list'),pond=r=>r[3]==='Pond',loc=r=>[r[4],r[5]],symbol=(p,cls='symbol')=>'<span class="'+cls+(p?' pond':'')+'">'+(p?waves:skate)+'</span>',tag=r=>'<span class="tag '+r[2]+'"><i class="dot"></i>'+r[2]+'</span>'

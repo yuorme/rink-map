@@ -41,7 +41,11 @@ Only the name is required. Provide both coordinates or neither. Status accepts O
 
 For HTML or custom data, add a trusted `provider.py` to your profile. Implement `parse(text)` yielding [name, address, status, area, note], `key(text)` for location matching and `geocode(address)` returning (latitude, longitude) or None. Optional `locations.json` rows are [name, address, latitude, longitude, note]. A profile can also specify pairs of nearby names to preserve their relative direction at low zoom.
 
-Profiles without offline geometry use online street tiles by default. The list, pins and configured labels still work offline. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
+## Street map
+
+Request a [CARTO Basemaps key](https://carto.com/basemaps/apikey) and set CARTO_API_KEY in the build environment or as a GitHub Actions repository secret. Rebuild after changing it. The key is public in the generated HTML and tile requests. Use a dedicated browser key restricted to the site domain. Never use a private account token. Without a key the map hides the layer selector and makes no CARTO requests.
+
+With a key, profiles without offline geometry use online street tiles by default. The list, pins and configured labels still work offline. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
 
 ## GitHub Pages
 

@@ -2,6 +2,7 @@
 import argparse
 import html
 import json
+import os
 import re
 from datetime import datetime
 from importlib import import_module
@@ -88,6 +89,8 @@ def write_site(folder, rows, stamp, output):
     settings = dict(zoom=11, minZoom=2, bounds=None, labels=[], pairs=[], origin=[0,0],
                     credits='© <a href="https://osm.org/copyright">OpenStreetMap contributors</a>')
     settings.update(opts)
+    # Browser-scoped CARTO Basemaps key, visible in the published HTML.
+    settings['cartoKey'] = os.environ.get('CARTO_API_KEY', '').strip()
     settings['offline'] = geometry.exists()
     settings['geometry'] = json.loads(read(geometry)) if geometry.exists() else [[] for _ in range(5)]
     source = opts.get('source', '')
