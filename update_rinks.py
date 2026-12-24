@@ -97,6 +97,17 @@ def write_site(folder, rows, stamp, output):
     settings['cartoKey'] = os.environ.get('CARTO_API_KEY', '').strip()
     settings['offline'] = geometry.exists()
     settings['geometry'] = json.loads(read(geometry)) if geometry.exists() else [[] for _ in range(5)]
+    # Generate calendar labels in the source time zone even on devices with old zone data.
+    settings['timeOffset'] = int(stamp.utcoffset().total_seconds()*1000)
+    for row in rows:
+        if row[3] != 'Indoor' or len(row) < 9:
+            continue
+        details = row[8]
+        details['calendar'] = []
+        for a, b, _ in details.get('slots', []):
+            start, end = (datetime.fromtimestamp(t/1000, stamp.tzinfo) for t in (a, b))
+            local_hours = '–'.join(t.strftime('%I:%M %p').lower().lstrip('0') for t in (start, end))
+            details['calendar'].append([start.date().isoformat(), local_hours])
     source = opts.get('source', '')
     if source and not source.startswith('https://'):
         raise ValueError('Use an HTTPS source')
@@ -106,6 +117,7 @@ def write_site(folder, rows, stamp, output):
                   DATE=stamp.strftime('%b %d, %Y · %I:%M %p %Z'),
                   TITLE=html.escape(opts['title']), SOURCE=html.escape(source, quote=True),
                   CSS=read(vendor/'leaflet.css'),
+                  CALCSS=read(ROOT/'calendar.css'), CALJS=read(ROOT/'calendar.js'),
                   LEAFLET='/*'+read(ROOT/'LICENSE')+read(vendor/'Leaflet-LICENSE')+'*/'+js)
     template = read(ROOT/'template.html')
     if not source:

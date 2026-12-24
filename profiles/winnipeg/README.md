@@ -34,3 +34,7 @@ The daily build also reads [Dakota public skating](https://dakotacc.com/drop-in/
 ## Community outdoor ice
 
 The Community filter groups additional outdoor facilities by site. Each community.json entry has one pin, even when there are multiple ice surfaces. The pins use the City’s [park assets](https://data.winnipeg.ca/d/dk7c-zxyd) and [recreation complex directory](https://data.winnipeg.ca/d/bmi4-vvs2). These centres manage ice locally and their public skating times can vary. Verify means the map has no confirmed current opening report. Indoor arena schedules do not determine outdoor availability.
+
+## Calendar regions
+
+East, West, South, Central and North are approximate geographic groups for finding nearby indoor public skates. They are not official municipal boundaries. The region field in indoor.json is assigned by arena location and shared by all its sessions. The calendar uses the same dated slots as the indoor map and formats start and end times in Winnipeg time at build time.

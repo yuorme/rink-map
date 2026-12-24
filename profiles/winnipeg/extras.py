@@ -98,7 +98,7 @@ def listings(stamp):
         meta = sessions(v, stamp.tzinfo)
         status = scheduled_status(meta, stamp.timestamp()*1000)
         yield (v['name'], v['address'], status, 'Indoor', *v['point'],
-               v.get('note',''), dict(meta, source=v['url']))
+               v.get('note',''), dict(meta, source=v['url'], region=v['region']))
     sites = json.loads(Path(__file__).with_name('community.json').read_text(encoding='utf8'))
     for site in sites:
         yield (site['name'], site['address'], 'Verify', 'Community', *site['point'],

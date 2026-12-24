@@ -10,6 +10,12 @@ All rink types start selected. Click or tap individual types to include or exclu
 
 Indoor public skate times use the local session schedule. Open means a session is scheduled now. Closed means no current public session within the known schedule. Verify means hours are unconfirmed. Use the venue link to check cancellations, fees and registration. These labels do not indicate general building hours.
 
+## Calendar view
+
+Select **Calendar** for indoor public skate sessions. Pick a day for the local times, venue links, registration notes and directions. Each day counts sessions, so two skates at the same arena count twice. Filter by region or rink and use **Today** to return to the current date. The calendar and map have separate filters.
+
+The five calendar colours distinguish regions. The map keeps its open, closed and verify colours. A rink without published session times stays on the map and has no calendar entry. A blank day means no sessions were listed in the available schedules.
+
 ## Quick start
 
 Use Python 3.12 with time zone data installed. On Windows, install tzdata if needed.

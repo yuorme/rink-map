@@ -21,7 +21,8 @@
     "special": {
       "2026-12-21": "11:00-13:00",
       "2026-12-28": "11:00-13:00"
-    }
+    },
+    "region": "West"
   },
   {
     "name": "Bertrand Arena",
@@ -43,7 +44,8 @@
       "2026-12-26",
       "2026-12-29",
       "2027-01-02"
-    ]
+    ],
+    "region": "Central"
   },
   {
     "name": "Billy Mosienko Arena",
@@ -62,7 +64,8 @@
       "2026-12-20",
       "2026-12-27",
       "2027-01-03"
-    ]
+    ],
+    "region": "North"
   },
   {
     "name": "Century Arena",
@@ -81,7 +84,8 @@
       "2026-12-21",
       "2026-12-28",
       "2027-02-15"
-    ]
+    ],
+    "region": "South"
   },
   {
     "name": "Charles A. Barbour Arena",
@@ -91,7 +95,8 @@
       -97.168797
     ],
     "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
-    "note": "No confirmed drop-in public skate. Check before travelling."
+    "note": "No confirmed drop-in public skate. Check before travelling.",
+    "region": "South"
   },
   {
     "name": "Charlie Gardiner Arena",
@@ -110,7 +115,8 @@
       "2026-12-19",
       "2026-12-26",
       "2027-01-02"
-    ]
+    ],
+    "region": "Central"
   },
   {
     "name": "Eric Coy Arena",
@@ -132,7 +138,8 @@
       "2027-01-03",
       "2026-12-23",
       "2026-12-30"
-    ]
+    ],
+    "region": "West"
   },
   {
     "name": "Maginot Arena",
@@ -150,7 +157,8 @@
     "skip": [
       "2026-12-24",
       "2026-12-31"
-    ]
+    ],
+    "region": "East"
   },
   {
     "name": "River East Arena",
@@ -171,7 +179,8 @@
       "2026-12-26",
       "2027-01-01",
       "2027-01-02"
-    ]
+    ],
+    "region": "East"
   },
   {
     "name": "Sam Southern Arena",
@@ -193,7 +202,8 @@
       "2027-01-03",
       "2026-12-23",
       "2026-12-30"
-    ]
+    ],
+    "region": "Central"
   },
   {
     "name": "Sargent Park Arena",
@@ -212,7 +222,8 @@
       "2026-12-20",
       "2026-12-27",
       "2027-01-03"
-    ]
+    ],
+    "region": "Central"
   },
   {
     "name": "Terry Sawchuk Arena",
@@ -227,7 +238,8 @@
     "end": "2026-12-31",
     "weekly": {},
     "skip": [],
-    "closed": true
+    "closed": true,
+    "region": "East"
   },
   {
     "name": "Gateway Recreation Centre",
@@ -247,7 +259,8 @@
     ],
     "special": {
       "2026-12-06": "10:00-11:00"
-    }
+    },
+    "region": "East"
   },
   {
     "name": "Southdale Community Centre",
@@ -269,7 +282,8 @@
       "2026-11-15",
       "2027-01-16",
       "2027-02-14"
-    ]
+    ],
+    "region": "East"
   },
   {
     "name": "Corydon Community Centre · River Heights",
@@ -289,7 +303,8 @@
       "2026-12-20",
       "2026-12-27",
       "2027-01-31"
-    ]
+    ],
+    "region": "Central"
   },
   {
     "name": "Transcona East End Community Club",
@@ -311,7 +326,8 @@
       "2027-01-03",
       "2027-01-17",
       "2027-02-14"
-    ]
+    ],
+    "region": "East"
   },
   {
     "name": "West Kildonan Memorial Community Centre",
@@ -326,7 +342,8 @@
     "end": "2027-03-31",
     "weekly": {},
     "skip": [],
-    "closed": true
+    "closed": true,
+    "region": "North"
   },
   {
     "name": "Dakota Community Centre",
@@ -336,7 +353,8 @@
       -97.101309
     ],
     "url": "https://dakotacc.com/drop-in/public-skating/",
-    "note": "Registration required. Confirm availability before visiting."
+    "note": "Registration required. Confirm availability before visiting.",
+    "region": "South"
   },
   {
     "name": "Seven Oaks Arena · Garden City",
@@ -354,7 +372,8 @@
     "special": {
       "2026-12-23": "13:30-15:30",
       "2027-01-02": "10:30-12:00"
-    }
+    },
+    "region": "North"
   },
   {
     "name": "Maples Community Centre",
@@ -373,7 +392,8 @@
     "skip": [
       "2026-12-24",
       "2026-12-31"
-    ]
+    ],
+    "region": "North"
   },
   {
     "name": "St. Norbert Community Centre",
@@ -383,7 +403,8 @@
       -97.154891
     ],
     "url": "https://www.stnorbertcc.ca/",
-    "note": "Sunday 2:45–3:45 pm advertised. Confirm season and holiday dates."
+    "note": "Sunday 2:45–3:45 pm advertised. Confirm season and holiday dates.",
+    "region": "South"
   },
   {
     "name": "Kirkfield Westwood · Keith Bodley Arena",
@@ -392,7 +413,8 @@
       49.87618,
       -97.303696
     ],
-    "url": "https://kirkfieldwestwood.com/ice/"
+    "url": "https://kirkfieldwestwood.com/ice/",
+    "region": "West"
   },
   {
     "name": "Glenwood Community Centre",
@@ -401,7 +423,8 @@
       49.865718,
       -97.108615
     ],
-    "url": "https://www.glenwoodcommunitycentre.com/"
+    "url": "https://www.glenwoodcommunitycentre.com/",
+    "region": "South"
   },
   {
     "name": "South Winnipeg · Richmond Kings",
@@ -410,7 +433,8 @@
       49.799012,
       -97.136631
     ],
-    "url": "https://swcc1.ca/about/"
+    "url": "https://swcc1.ca/about/",
+    "region": "South"
   },
   {
     "name": "Varsity View Sportsplex",
@@ -419,7 +443,8 @@
       49.84296,
       -97.270942
     ],
-    "url": "https://varsityview.org/"
+    "url": "https://varsityview.org/",
+    "region": "West"
   },
   {
     "name": "Notre Dame Recreational Centre",
@@ -428,6 +453,7 @@
       49.891071,
       -97.116679
     ],
-    "url": "https://www.ndrc.ca/contact-us"
+    "url": "https://www.ndrc.ca/contact-us",
+    "region": "Central"
   }
 ]
