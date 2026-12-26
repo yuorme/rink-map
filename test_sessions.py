@@ -3,7 +3,7 @@ from datetime import datetime
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from profiles.winnipeg.extras import conditions, dakota, listings, scheduled_status, sessions
+from profiles.winnipeg.extras import conditions, dakota, keith_bodley, listings, scheduled_status, sessions
 
 
 class SessionTests(unittest.TestCase):
@@ -37,6 +37,20 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(sites['1885 Chancellor Dr'][2:4], ('Verify', 'Community'))
         self.assertEqual(sites['666 Silverstone Ave'][3], 'Indoor')
         self.assertNotEqual(sites['1885 Chancellor Dr'][4:6], sites['666 Silverstone Ave'][4:6])
+
+        kings = sites['666 Silverstone Ave'][-1]
+        self.assertTrue(kings['free'])
+        self.assertEqual(len(kings['slots']), 12)
+        self.assertEqual(kings['slots'][0][2], 'Sat Dec 26 · 1:00 pm–2:00 pm')
+        self.assertEqual(kings['slots'][-1][2], 'Sat Mar 13 · 1:00 pm–2:00 pm')
+
+    def test_keith_bodley(self):
+        page = '''SAT, Dec 5, 2026, 2:15 - 3:15 PM - Public Skate
+                  SUN, Dec 13, 2026, 1:00 - 2:00 PM - Skate with Santa
+                  SAT, Jan 9, 2027, 11:00 AM - 12:00 PM - Public Skate'''
+        self.assertEqual(keith_bodley(page), {})
+        self.assertEqual(keith_bodley(page+' NO CHARGE for Public Skate'),
+                         {'2026-12-05': ['14:15-15:15'], '2027-01-09': ['11:00-12:00']})
 
     def test_winter_rollover(self):
         page = """<table><tr><td>Saturday, Jan 2</td><td>South Rink</td>

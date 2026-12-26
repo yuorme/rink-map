@@ -29,7 +29,7 @@ The [City public skating schedule](https://www.winnipeg.ca/recreation-leisure/re
 
 Most schedules need seasonal updates in indoor.json. Weekly windows use local 24-hour times and English three-letter weekdays. Special dates replace weekly hours. Skip dates cancel them. The start and end dates bound the period for which the schedule can be used. Outside that period the map shows Verify. The browser checks the current time every 15 seconds and when the tab becomes visible. JSON status is the build-time value. Session details contain start and end timestamps in milliseconds and a local display label.
 
-The daily build also reads [Dakota public skating](https://dakotacc.com/drop-in/public-skating/) and [The Forks conditions](https://www.theforks.com/events/skating-trail-and-park-conditions). The two approximate Forks pins use separate rink indicators. Neither represents the river trail. If either page cannot be read, the affected listings show Verify. Late cancellations, capacity limits, closures and added sessions may differ from the map. Check with the venue before travelling.
+The daily build also reads [Keith Bodley public skate dates](https://kirkfieldwestwood.com/ice/), [Dakota public skating](https://dakotacc.com/drop-in/public-skating/) and [The Forks conditions](https://www.theforks.com/events/skating-trail-and-park-conditions). The two approximate Forks pins use separate rink indicators. Neither represents the river trail. If a page cannot be read, the affected listings show Verify. Late cancellations, capacity limits, closures and added sessions may differ from the map. Check with the venue before travelling.
 
 ## Community outdoor ice
 
@@ -38,3 +38,10 @@ The Community filter groups additional outdoor facilities by site. Each communit
 ## Calendar regions
 
 East, West, South, Central and North are approximate geographic groups for finding nearby indoor public skates. They are not official municipal boundaries. The region field in indoor.json is assigned by arena location and shared by all its sessions. The calendar uses the same dated slots as the indoor map and formats start and end times in Winnipeg time at build time.
+
+
+## Free skate banner
+
+Only dated sessions with an explicit `free` flag qualify. The City’s free skating program, Corydon, Seven Oaks, Dakota (registration required), and Keith Bodley publish free sessions. Richmond Kings’ Saturday 1–2 pm family skate was reported by a community member. December 26 through March 13 is an estimated window. Confirm holidays with South Winnipeg. Use `bannerNote` for restrictions that need to appear before a visitor opens the listing.
+
+[St. Norbert](https://www.stnorbertcc.ca/) advertises free Sunday skating without a season range. [Glenwood](https://www.glenwoodcommunitycentre.com/publicskating) offers free drop-ins on dates listed in its events calendar. Neither has a verified date range in this profile. [University of Manitoba Recreation Services](https://umanitoba.ca/community/sport-recreation/recreation-services/group-fitness-and-casual-rec-use) lists leisure skating, but free general admission is unconfirmed.

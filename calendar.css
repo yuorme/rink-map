@@ -116,3 +116,20 @@ header{flex:none}
  .calTitle h1{font-size:17px}
  .calDots{gap:1px}
 }
+
+#nextSkate{flex:none;justify-content:center;gap:14px;background:#e3f6f1;color:#114e4b;padding:10px 14px;line-height:1.35;border-bottom:1px solid #b9e3db;font-size:14px}
+#nextSkate strong{color:#046558}
+#nextSkate:not(:disabled)::after{content:'→';font-size:17px}
+#nextSkate:enabled:hover{background:#cff0e8}
+#nextSkate:disabled{cursor:default}
+@media(max-width:900px){
+ #nextSkate{display:block;padding:6px 10px;font-size:12px;text-wrap:balance}
+ #nextSkate strong{display:block}
+ #nextSkate:not(:disabled)::after{font-size:13px;margin-left:5px}
+}
+@media(max-width:720px) and (max-height:700px){
+ #mapView aside{min-height:min(260px,60%)}
+ #mapView .filters{padding-block:4px}
+ #mapView aside{overflow:auto}
+ #mapView #list{flex-shrink:0;min-height:65px}
+}

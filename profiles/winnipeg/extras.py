@@ -49,6 +49,26 @@ def dakota(html, today):
     return slots
 
 
+def keith_bodley(html):
+    """Only include dated public sessions explicitly advertised as free."""
+    text = ' '.join(BeautifulSoup(html, 'html.parser').stripped_strings)
+    if not re.search(r'no charge for public skat(?:e|ing)', text, re.I):
+        return {}
+    slots = {}
+    pattern = (r'([A-Za-z]{3} \d{1,2}, \d{4}),\s*(\d{1,2}:\d{2})\s*(AM|PM)?'
+               r'\s*[-–]\s*(\d{1,2}:\d{2})\s*(AM|PM)\s*[-–]\s*Public Skate\b')
+    for day, start, ampm, end, suffix in re.findall(pattern, text, re.I):
+        try:
+            key = datetime.strptime(day, '%b %d, %Y').date().isoformat()
+            a = datetime.strptime(start+(ampm or suffix), '%I:%M%p').strftime('%H:%M')
+            b = datetime.strptime(end+suffix, '%I:%M%p').strftime('%H:%M')
+        except ValueError:
+            continue
+        if a < b:
+            slots.setdefault(key, []).append(a+'-'+b)
+    return slots
+
+
 def sessions(v, zone):
     if not v.get('start'):
         return {}
@@ -91,11 +111,18 @@ def optional_page(url):
 def listings(stamp):
     venues = json.loads(Path(__file__).with_name('indoor.json').read_text(encoding='utf8'))
     for v in venues:
-        if v['url'].startswith('https://dakotacc.com/'):
+        slots = {}
+        if v['url'].startswith('https://kirkfieldwestwood.com/'):
+            slots = keith_bodley(optional_page(v['url']))
+        elif v['url'].startswith('https://dakotacc.com/'):
             slots = dakota(optional_page(v['url']), stamp.date())
-            if slots:
-                v.update(start=min(slots), end=max(slots), special=slots)
+        if slots:
+            v.update(start=min(slots), end=max(slots), special=slots)
         meta = sessions(v, stamp.tzinfo)
+        if v.get('free'):
+            meta['free'] = True
+        if v.get('bannerNote'):
+            meta['bannerNote'] = v['bannerNote']
         status = scheduled_status(meta, stamp.timestamp()*1000)
         yield (v['name'], v['address'], status, 'Indoor', *v['point'],
                v.get('note',''), dict(meta, source=v['url'], region=v['region']))

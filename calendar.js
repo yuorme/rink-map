@@ -169,7 +169,44 @@
  $('#calPrev').onclick=()=>moveMonth(-1)
  $('#calNext').onclick=()=>moveMonth(1)
  $('#calToday').onclick=()=>{selectedDay=today();renderCalendar()}
+ const banner=$('#nextSkate')
+ const free=sessions.filter(e=>e.r[8].free===true)
+ const zoneLabel=$('#calTimezone').textContent
+ let nextSkate
+ function updateBanner(){
+  const now=Date.now()
+  const next=free.find(e=>e.start>now)
+  const when=next && (next.day===today()?'Today':format(next.day,{weekday:'short',month:'short',day:'numeric'}))
+  const label=next?[when+' · '+next.hours+' '+zoneLabel,next.r[0],next.r[8].bannerNote]
+   .filter(Boolean).join(' · '):'No upcoming sessions listed'
+  nextSkate=next
+  if(banner.querySelector('span').textContent===label)return
+  banner.disabled=!next
+  banner.querySelector('span').textContent=label
+  banner.hidden=false
+  map.invalidateSize({pan:false})
+ }
+ banner.onclick=()=>{
+  updateBanner()
+  if(!nextSkate)return
+  region=all
+  for(const item of $('#calRegions').children)item.setAttribute('aria-pressed',item.textContent===all)
+  refreshRinks()
+  rink.value=String(venues.indexOf(nextSkate.r))
+  selectedDay=nextSkate.day
+  events=matching()
+  if(cal.hidden)location.hash='calendar'
+  showCalendar(true)
+  const card=agenda.querySelector('[data-start="'+nextSkate.start+'"]')
+  if(card){
+   card.tabIndex=-1
+   card.focus({preventScroll:true})
+   card.scrollIntoView({block:'nearest'})
+  }
+ }
+ updateBanner()
  function refreshCalendar(force=false){
+  updateBanner()
   if(cal.hidden)return
   const current=today()
   if(current!==previousToday){
@@ -191,7 +228,10 @@
  $('#views').hidden=false
  $('#viewMap').onclick=()=>{if(!cal.hidden)location.hash='map'}
  $('#viewCalendar').onclick=()=>{if(cal.hidden)location.hash='calendar'}
- const syncView=()=>showCalendar(location.hash==='#calendar')
+ const syncView=()=>{
+  const open=location.hash==='#calendar'
+  if(open===cal.hidden)showCalendar(open)
+ }
  window.addEventListener('hashchange',syncView)
  syncView()
  setInterval(()=>refreshCalendar(),15000)

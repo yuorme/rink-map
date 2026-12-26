@@ -22,7 +22,8 @@
       "2026-12-21": "11:00-13:00",
       "2026-12-28": "11:00-13:00"
     },
-    "region": "West"
+    "region": "West",
+    "free": true
   },
   {
     "name": "Bertrand Arena",
@@ -45,7 +46,8 @@
       "2026-12-29",
       "2027-01-02"
     ],
-    "region": "Central"
+    "region": "Central",
+    "free": true
   },
   {
     "name": "Billy Mosienko Arena",
@@ -65,7 +67,8 @@
       "2026-12-27",
       "2027-01-03"
     ],
-    "region": "North"
+    "region": "North",
+    "free": true
   },
   {
     "name": "Century Arena",
@@ -85,7 +88,8 @@
       "2026-12-28",
       "2027-02-15"
     ],
-    "region": "South"
+    "region": "South",
+    "free": true
   },
   {
     "name": "Charles A. Barbour Arena",
@@ -116,7 +120,8 @@
       "2026-12-26",
       "2027-01-02"
     ],
-    "region": "Central"
+    "region": "Central",
+    "free": true
   },
   {
     "name": "Eric Coy Arena",
@@ -139,7 +144,8 @@
       "2026-12-23",
       "2026-12-30"
     ],
-    "region": "West"
+    "region": "West",
+    "free": true
   },
   {
     "name": "Maginot Arena",
@@ -158,7 +164,8 @@
       "2026-12-24",
       "2026-12-31"
     ],
-    "region": "East"
+    "region": "East",
+    "free": true
   },
   {
     "name": "River East Arena",
@@ -180,7 +187,8 @@
       "2027-01-01",
       "2027-01-02"
     ],
-    "region": "East"
+    "region": "East",
+    "free": true
   },
   {
     "name": "Sam Southern Arena",
@@ -203,7 +211,8 @@
       "2026-12-23",
       "2026-12-30"
     ],
-    "region": "Central"
+    "region": "Central",
+    "free": true
   },
   {
     "name": "Sargent Park Arena",
@@ -223,7 +232,8 @@
       "2026-12-27",
       "2027-01-03"
     ],
-    "region": "Central"
+    "region": "Central",
+    "free": true
   },
   {
     "name": "Terry Sawchuk Arena",
@@ -239,7 +249,8 @@
     "weekly": {},
     "skip": [],
     "closed": true,
-    "region": "East"
+    "region": "East",
+    "free": true
   },
   {
     "name": "Gateway Recreation Centre",
@@ -304,7 +315,8 @@
       "2026-12-27",
       "2027-01-31"
     ],
-    "region": "Central"
+    "region": "Central",
+    "free": true
   },
   {
     "name": "Transcona East End Community Club",
@@ -354,7 +366,9 @@
     ],
     "url": "https://dakotacc.com/drop-in/public-skating/",
     "note": "Registration required. Confirm availability before visiting.",
-    "region": "South"
+    "region": "South",
+    "free": true,
+    "bannerNote": "Registration required"
   },
   {
     "name": "Seven Oaks Arena · Garden City",
@@ -373,7 +387,8 @@
       "2026-12-23": "13:30-15:30",
       "2027-01-02": "10:30-12:00"
     },
-    "region": "North"
+    "region": "North",
+    "free": true
   },
   {
     "name": "Maples Community Centre",
@@ -403,8 +418,9 @@
       -97.154891
     ],
     "url": "https://www.stnorbertcc.ca/",
-    "note": "Sunday 2:45–3:45 pm advertised. Confirm season and holiday dates.",
-    "region": "South"
+    "note": "Free skate Sundays 2:45–3:45 pm. Confirm season and holiday dates with the centre.",
+    "region": "South",
+    "free": true
   },
   {
     "name": "Kirkfield Westwood · Keith Bodley Arena",
@@ -414,7 +430,9 @@
       -97.303696
     ],
     "url": "https://kirkfieldwestwood.com/ice/",
-    "region": "West"
+    "region": "West",
+    "free": true,
+    "note": "Free public skating on selected dates. Helmets required. Check the arena for new dates."
   },
   {
     "name": "Glenwood Community Centre",
@@ -423,8 +441,10 @@
       49.865718,
       -97.108615
     ],
-    "url": "https://www.glenwoodcommunitycentre.com/",
-    "region": "South"
+    "url": "https://www.glenwoodcommunitycentre.com/calendar",
+    "region": "South",
+    "free": true,
+    "note": "Free drop-in skating with a CSA-approved helmet. Check the events calendar for each week’s dates."
   },
   {
     "name": "South Winnipeg · Richmond Kings",
@@ -434,7 +454,15 @@
       -97.136631
     ],
     "url": "https://swcc1.ca/about/",
-    "region": "South"
+    "region": "South",
+    "free": true,
+    "start": "2026-12-26",
+    "end": "2027-03-13",
+    "weekly": {
+      "Sat": "13:00-14:00"
+    },
+    "note": "Free family skate on Saturdays. Season dates are estimated. Confirm holiday skates with the centre.",
+    "bannerNote": "Families · Confirm dates"
   },
   {
     "name": "Varsity View Sportsplex",
@@ -444,7 +472,8 @@
       -97.270942
     ],
     "url": "https://varsityview.org/",
-    "region": "West"
+    "region": "West",
+    "note": "No confirmed free public skate schedule. Contact the centre before visiting."
   },
   {
     "name": "Notre Dame Recreational Centre",
@@ -454,6 +483,18 @@
       -97.116679
     ],
     "url": "https://www.ndrc.ca/contact-us",
-    "region": "Central"
+    "region": "Central",
+    "note": "No confirmed free public skate schedule. Contact the centre before visiting."
+  },
+  {
+    "name": "University of Manitoba · Wayne Fleming Arena",
+    "address": "109 Sidney Smith St",
+    "point": [
+      49.8083,
+      -97.13928
+    ],
+    "url": "https://sportandrec.umanitoba.ca/UOFM/public/category/browse/RECSKATESIGNUP",
+    "region": "South",
+    "note": "Max Bell Centre. UM lists leisure skating. Free admission for the general public is unconfirmed. Check the schedule and call 204-474-6100 about access."
   }
 ]

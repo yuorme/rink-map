@@ -6,9 +6,11 @@ Open rinks have green icons, closed rinks have red icons and uncertain listings 
 
 Location is opt-in. On HTTPS or localhost, allow location access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. Distances update in the browser. The app does not store your position or send it to a server. Online street tiles request the visible map area from CARTO. Google Maps links contain the rink destination only.
 
-All rink types start selected. Click or tap individual types to include or exclude them. Double-click or double-tap a type to show it alone, then repeat to restore all types. Selecting **All types** or turning off the last remaining type restores every type without changing the status filter. **Reset filters** clears both filters.
+All rink types start selected. Click or tap individual types to include or exclude them. Use **All** or **None** to change every type without changing the status filter. Turning off the last type leaves the list empty. **Reset filters** clears both filters.
 
 Indoor public skate times use the local session schedule. Open means a session is scheduled now. Closed means no current public session within the known schedule. Verify means hours are unconfirmed. Use the venue link to check cancellations, fees and registration. These labels do not indicate general building hours.
+
+The banner shows the next indoor public skate with a future start time and free admission across all rinks, independent of filters. Select it to see that rink and date in the calendar. Times are local to the rink. The browser checks the clock every 15 seconds.
 
 ## Calendar view
 
