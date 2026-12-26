@@ -119,7 +119,7 @@ def write_site(folder, rows, stamp, output):
     template = read(ROOT/'template.html')
     if not source:
         template = template.replace('<a target="_blank" rel="noopener" href="__SOURCE__">Source updates →</a>', '')
-        template = template.replace('Snapshot details and source updates', 'Snapshot details')
+        template = template.replace('Update details and source updates', 'Update details')
         template = template.replace('Check Source updates before skating.', 'Confirm conditions before skating.')
     page = re.sub(r'__([A-Z]+)__', lambda m: values[m[1]], template)
     report = dict(checked_at=stamp.isoformat(), source=source,
