@@ -4,7 +4,7 @@ Build an interactive skating map from a local JSON file, a public JSON feed or a
 
 Open rinks have green icons, closed rinks have red icons and uncertain listings use amber. Written labels show the same information. Pond listings use a diamond. Choose **Near me** to sort by straight-line distance, filter by status and rink type, or follow a Google Maps link. A rink without coordinates stays in the list with a search link.
 
-Location is opt-in. On HTTPS or localhost, allow location access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. Distances update in the browser. The app does not store your position or send it to a server. Online street tiles request the visible map area from CARTO. Google Maps links contain the rink destination only.
+Location is opt-in. On HTTPS or localhost, allow location access to see a blue dot with an accuracy circle. The map frames the nearest five matching rinks. Recenter returns to nearby results after panning. Stop clears the location and restores alphabetical order. Distances update in the browser. The app does not store your position or send it to a server. Google Maps links contain the rink destination only.
 
 All rink types start selected. Click or tap individual types to include or exclude them. Use **All** or **None** to change every type without changing the status filter. Turning off the last type leaves the list empty. **Reset filters** clears both filters.
 
@@ -55,15 +55,13 @@ Only the name is required. Provide both coordinates or neither. Status accepts O
 
 For HTML or custom data, add a trusted `provider.py` to your profile. Implement `parse(text)` yielding [name, address, status, area, note], `key(text)` for location matching and `geocode(address)` returning (latitude, longitude) or None. Optional `locations.json` rows are [name, address, latitude, longitude, note]. A profile can also specify pairs of nearby names to preserve their relative direction at low zoom.
 
-## Street map
+## Standard map
 
-Request a [CARTO Basemaps key](https://carto.com/basemaps/apikey) and set CARTO_API_KEY in the build environment or as a GitHub Actions repository secret. Rebuild after changing it. The key is public in the generated HTML and tile requests. Use a dedicated browser key restricted to the site domain. Never use a private account token. Without a key the map hides the Street map button and makes no CARTO requests.
-
-With a key, profiles without offline geometry use online street tiles by default. The list, pins and configured labels still work offline. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
+The default Standard map works offline without an API key. The optional geometry file contains five groups of projected paths for parks, water and three road classes. Coordinates are alternating x and y in Web Mercator pixels at zoom 16 relative to the configured origin. Profile configuration, template code and attribution HTML should only come from trusted contributors.
 
 ## Satellite imagery
 
-Profiles can include an offline satellite layer. Supply a north-up Web Mercator (EPSG:3857) image called `satellite.webp` in the profile folder. Add a `satellite` object to config.json with `bounds` as [[south, west], [north, east]] in degrees, a display `date` and attribution HTML in `credits`. The build embeds the image in the map. Only profiles with imagery show the Satellite button. Outside the image footprint the overview remains visible.
+Profiles can include an offline satellite layer. Supply a north-up Web Mercator (EPSG:3857) image called `satellite.webp` in the profile folder. Add a `satellite` object to config.json with `bounds` as [[south, west], [north, east]] in degrees, a display `date` and attribution HTML in `credits`. The build embeds the image in the map. Only profiles with imagery show the Satellite button. Outside the image footprint the Standard map remains visible.
 
 ## GitHub Pages
 
@@ -73,4 +71,4 @@ The timestamp records the build's source check. A failed fetch or build leaves t
 
 ## License
 
-Original code is available under the [MIT License](LICENSE). Leaflet 1.9.4 retains its [BSD license](vendor/Leaflet-LICENSE). Map tiles, datasets and third-party source material retain their own terms. Street tiles are provided by CARTO with OpenStreetMap data. Preserve the map credits and see each profile for data attribution.
+Original code is available under the [MIT License](LICENSE). Leaflet 1.9.4 retains its [BSD license](vendor/Leaflet-LICENSE). Map tiles, datasets and third-party source material retain their own terms. Preserve the map credits and see each profile for data attribution.

@@ -50,7 +50,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 <button hidden id="nextSkate"><strong>Next free indoor skate</strong><span></span></button>
 <div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">This snapshot is over 48 hours old. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters"><div class="row"><button id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" hidden>Stop</button></div><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
 <div class="head"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><div id="list"></div></aside>
-<div class="mapwrap"><div id="map" aria-label="Rink locations"></div><div class="switch"><button aria-pressed="true">Overview</button><button aria-pressed="false" title="Requires internet">Street map</button><button aria-pressed="false" hidden>Satellite</button></div><span id="imageryDate" hidden></span><div class="controls"><button aria-label="Fit all results" title="Fit all results"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div></div></main>
+<div class="mapwrap"><div id="map" aria-label="Rink locations"></div><div class="switch"><button aria-pressed="true">Standard</button><button aria-pressed="false">Satellite</button></div><span id="imageryDate" hidden></span><div class="controls"><button aria-label="Fit all results" title="Fit all results"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div></div></main>
 <section hidden id="calendar" aria-label="Indoor public skating calendar">
 <div class="calendarInner">
   <div class="calTitle"><h1>Indoor public skating</h1><span id="calTimezone"></span></div>
@@ -90,8 +90,8 @@ const map=L.map('map',{zoomControl:false,zoomSnap:.1,minZoom:settings.minZoom,ma
 L.control.attribution({prefix:false}).addTo(map).addAttribution(settings.credits)
 const paths=base.map(group=>{let p=new Path2D;for(let r of group){p.moveTo(r[0],r[1]);for(let i=2;i<r.length;i+=2)p.lineTo(r[i],r[i+1])}return p})
 const names=settings.labels
-const overview=L.gridLayer({tileSize:512,keepBuffer:1})
-overview.createTile=({x,y,z})=>{
+const standard=L.gridLayer({tileSize:512,keepBuffer:1})
+standard.createTile=({x,y,z})=>{
  let c=document.createElement('canvas');c.width=c.height=1024;let g=c.getContext('2d'),k=2**(z-16),u=x*512,v=y*512
  g.scale(2,2);g.fillStyle='#e9eeef';g.fillRect(0,0,512,512);g.save();g.translate(settings.origin[0]*k-u,settings.origin[1]*k-v);g.scale(k,k)
  g.fillStyle='#c7e5d2';g.fill(paths[0]);g.fillStyle='#97d5ed';g.fill(paths[1]);g.lineJoin='round';g.lineCap='round'
@@ -100,8 +100,7 @@ overview.createTile=({x,y,z})=>{
  g.textAlign='center';g.lineWidth=3;g.strokeStyle='#ffffffdc';names.forEach(([n,a,b],i)=>{let p=map.project([a,b],z);g.font=i?'bold 10px Arial':'bold 18px Arial';g.letterSpacing=i?'1px':'2px';g.fillStyle=i?'#607586':'#39516b';g.strokeText(n,p.x-u,p.y-v);g.fillText(n,p.x-u,p.y-v)})
  return c
 }
-overview.addTo(map)
-const street=L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png?key='+encodeURIComponent(settings.cartoKey),{attribution:'© <a href="https://carto.com/attributions">CARTO</a>',maxZoom:18})
+standard.addTo(map)
 const imagery=settings.satellite
 const satellite=imagery?L.imageOverlay(imagery.image,imagery.bounds,{
  pane:'tilePane',zIndex:3,attribution:imagery.credits,
@@ -109,25 +108,25 @@ const satellite=imagery?L.imageOverlay(imagery.image,imagery.bounds,{
 }):null
 const switches=document.querySelectorAll('.switch button')
 const imageryDate=$('#imageryDate')
-switches[1].hidden=!settings.cartoKey
-switches[2].hidden=!satellite
-$('.switch').hidden=!settings.cartoKey&&!satellite
+$('.switch').hidden=!satellite
 if(satellite){
  imageryDate.textContent='Imagery · '+imagery.date
- switches[2].title='Satellite imagery · '+imagery.date
+ switches[1].title='Satellite imagery · '+imagery.date
+ function showSatellite(active){
+  switches[0].setAttribute('aria-pressed',!active)
+  switches[1].setAttribute('aria-pressed',active)
+  imageryDate.hidden=!active
+  if(active)satellite.addTo(map)
+  else satellite.remove()
+ }
+ switches[0].onclick=()=>showSatellite(false)
+ switches[1].onclick=()=>showSatellite(true)
+ satellite.on('error',()=>{
+  if(!map.hasLayer(satellite))return
+  showSatellite(false)
+  notice('Satellite image unavailable. Showing the Standard map.')
+ })
 }
-function mode(i){
- switches.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- if(i!==1)street.remove()
- if(i!==2)satellite?.remove()
- imageryDate.hidden=i!==2
- if(i===1)street.addTo(map)
- if(i===2)satellite.addTo(map)
-}
-switches.forEach((b,i)=>b.onclick=()=>mode(i))
-if(settings.cartoKey&&!settings.offline)mode(1)
-satellite?.on('error',()=>{if(map.hasLayer(satellite)){mode(0);notice('Satellite image unavailable. Showing the overview.')}})
-street.on('tileerror',()=>{if(map.hasLayer(street)){mode(0);notice('Street map unavailable. Showing the offline view.')}})
 let activePopup=null,status='All',results=[],markers=[],selected=null
 const layer=L.layerGroup().addTo(map),list=$('#list'),loc=r=>[r[4],r[5]],tag=r=>'<span class="tag '+r[2]+'"><i class="dot"></i>'+r[2]+'</span>'
 const types={Pleasure:'Pleasure',Pond:'Ponds',Indoor:'Indoor',Featured:settings.featuredLabel||'Featured',Community:'Community'}

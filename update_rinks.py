@@ -3,7 +3,6 @@ import argparse
 from base64 import b64encode
 import html
 import json
-import os
 import re
 from datetime import datetime
 from importlib import import_module
@@ -93,9 +92,6 @@ def write_site(folder, rows, stamp, output):
     if settings.get('satellite'):
         image = (folder/'satellite.webp').read_bytes()
         settings['satellite']['image'] = 'data:image/webp;base64,' + b64encode(image).decode('ascii')
-    # Browser-scoped CARTO Basemaps key, visible in the published HTML.
-    settings['cartoKey'] = os.environ.get('CARTO_API_KEY', '').strip()
-    settings['offline'] = geometry.exists()
     settings['geometry'] = json.loads(read(geometry)) if geometry.exists() else [[] for _ in range(5)]
     # Generate calendar labels in the source time zone even on devices with old zone data.
     settings['timeOffset'] = int(stamp.utcoffset().total_seconds()*1000)

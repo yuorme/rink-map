@@ -1,6 +1,6 @@
 # Winnipeg
 
-A daily, unofficial map of [City of Winnipeg winter skating listings](https://legacy.winnipeg.ca/publicworks/parksOpenSpace/ThingsToDo/PleasureRinks.stm). Each deployment includes a standalone index.html with the data embedded and a machine-readable rinks.json. The street layer and Google Maps links require internet access.
+A daily, unofficial map of [City of Winnipeg winter skating listings](https://legacy.winnipeg.ca/publicworks/parksOpenSpace/ThingsToDo/PleasureRinks.stm). Each deployment includes a standalone index.html with the data embedded and a machine-readable rinks.json. Standard and Satellite work offline. Google Maps links require internet access.
 
 ## How it updates
 
@@ -12,7 +12,7 @@ The locations.json file supplies coordinates for known name and address combinat
 
 Contains information licensed under the [Open Government Licence – Winnipeg](https://data.winnipeg.ca/). City datasets include [Addresses](https://data.winnipeg.ca/d/cam2-ii3u), [Park Asset Inventory](https://data.winnipeg.ca/d/dk7c-zxyd), [Parks and Open Space](https://data.winnipeg.ca/d/tx3d-pfxq) and [LRS Speed Limits](https://data.winnipeg.ca/d/j5wn-5wz7). The City does not endorse this map. The winter skating page is a separate source of listing facts. See the [City conditions of use](https://www.winnipeg.ca/connect/conditions-use).
 
-The overview uses water features from [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. Street tiles are from CARTO. Leaflet 1.9.4 and its BSD licence are embedded in the generated map. Keep map attribution visible.
+The Standard map uses water features from [OpenFreeMap](https://openfreemap.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. Leaflet 1.9.4 and its BSD licence are embedded in the generated map. Keep map attribution visible.
 
 ## Satellite
 
