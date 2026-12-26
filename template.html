@@ -222,8 +222,7 @@ function updatePosition({coords}){
  const first=!here
  here=L.latLng(coords.latitude,coords.longitude)
  const outside=settings.bounds&&!L.latLngBounds(settings.bounds).contains(here)
- const accuracy='±'+Math.round(coords.accuracy)+' m'
- locationStatus(outside?'Outside map area':'Nearest first · '+accuracy,'Straight-line · '+accuracy)
+ locationStatus(outside?'Outside map area':'Nearest first','Straight-line distances')
  near.querySelector('span').textContent='Recenter'
  if(!dot){
   radius=L.circle(here,{radius:coords.accuracy,interactive:false,color:'#176aff',weight:1,opacity:.35,fillOpacity:.07}).addTo(map)
