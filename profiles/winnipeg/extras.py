@@ -102,9 +102,9 @@ def scheduled_status(meta, now):
 
 def optional_page(url):
     try:
-        return fetch(url, 1)
+        return fetch(url, 2)
     except (OSError, UnicodeError):
-        print('Could not update', url)
+        print('::warning::Could not update', url)
         return ''
 
 
@@ -128,7 +128,8 @@ def listings(stamp):
                v.get('note',''), dict(meta, source=v['url'], region=v['region']))
     sites = json.loads(Path(__file__).with_name('community.json').read_text(encoding='utf8'))
     for site in sites:
-        yield (site['name'], site['address'], 'Verify', 'Community', *site['point'],
+        status = 'Closed' if site.get('closed') else 'Verify'
+        yield (site['name'], site['address'], status, 'Community', *site['point'],
                site['note'], dict(source=site['source']))
     values = conditions(optional_page(FORKS))
     for name, lat, lon in [('Rink Under the Canopy',49.88722,-97.13058),

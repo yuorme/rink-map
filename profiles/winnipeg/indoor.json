@@ -236,6 +236,27 @@
     "free": true
   },
   {
+    "name": "St. Vital Centennial Arena",
+    "address": "580 St. Anne’s Rd",
+    "point": [
+      49.833226,
+      -97.091939
+    ],
+    "url": "https://www.winnipeg.ca/recreation-leisure/recreation-programs/free-programs/skating",
+    "start": "2026-12-04",
+    "end": "2027-03-14",
+    "weekly": {
+      "Sun": "12:30-13:30"
+    },
+    "skip": [
+      "2026-12-20",
+      "2026-12-27",
+      "2027-01-03"
+    ],
+    "region": "South",
+    "free": true
+  },
+  {
     "name": "Terry Sawchuk Arena",
     "address": "901 Kimberly Ave",
     "point": [
@@ -326,8 +347,8 @@
       -96.991389
     ],
     "url": "https://eastendarena.ca/public_skating",
-    "note": "Winter sessions start Jan 10. Check the event calendar for changes.",
-    "start": "2026-12-14",
+    "note": "Check the event calendar for changes.",
+    "start": "2026-12-04",
     "end": "2027-03-14",
     "weekly": {
       "Sun": "13:30-14:30"
@@ -339,7 +360,8 @@
       "2027-01-17",
       "2027-02-14"
     ],
-    "region": "East"
+    "region": "East",
+    "free": true
   },
   {
     "name": "West Kildonan Memorial Community Centre",
@@ -378,7 +400,7 @@
       -97.138817
     ],
     "url": "https://www.gardencitycc.com/arena/publicskating",
-    "note": "The centre adds sessions regularly. Check for changes.",
+    "note": "The January 3 end time is unclear. Confirm with the arena at 204-940-6111.",
     "start": "2026-12-23",
     "end": "2027-01-02",
     "weekly": {},

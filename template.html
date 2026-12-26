@@ -260,11 +260,16 @@ function nearby(){
  const pins=results.filter(mapped).slice(0,5).map(loc)
  map.fitBounds([here,...pins],{paddingTopLeft:[45,74],paddingBottomRight:[58,53],maxZoom:15,animate:false})
 }
-const locationPref='rink-map:location-off:'+location.pathname
+// The same Pages site can be opened with or without index.html.
+const locationPref='rink-map:location-off:'+location.pathname.replace(/\/index\.html$/, '/')
+const locationPrefs=locationPref.endsWith('/')?[locationPref,locationPref+'index.html']:[locationPref]
+window.addEventListener('storage',event=>{
+ if(locationPrefs.includes(event.key)&&event.newValue==='1'&&watch!==null)stopLocation()
+})
 function setLocationOff(off){
  try{
   if(off)localStorage.setItem(locationPref,'1')
-  else localStorage.removeItem(locationPref)
+  else for(const key of locationPrefs)localStorage.removeItem(key)
  }catch{} // Storage may be blocked in private browsing.
 }
 function disableLocation(){
@@ -273,7 +278,7 @@ function disableLocation(){
 }
 function autoLocate(){
  if(!navigator.geolocation||watch!==null)return
- try{if(localStorage.getItem(locationPref))return}catch{}
+ try{if(locationPrefs.some(key=>localStorage.getItem(key)))return}catch{}
  startLocation()
 }
 let locationTimer
@@ -292,12 +297,13 @@ function labelNear(text){
  near.querySelector('span').textContent=text
 }
 function stopLocation(message){
+ const hadPosition=!!here
  generation++
  if(watch!==null)navigator.geolocation.clearWatch(watch)
  watch=null;here=null;dot?.remove();radius?.remove();dot=radius=null
  stopButton.hidden=true;labelNear('Near me')
  locationStatus(message||'Sort by distance',message||'Straight-line distances',!!message)
- render()
+ if(hadPosition)render()
 }
 function updatePosition({coords}){
  const first=!here
@@ -310,7 +316,7 @@ function updatePosition({coords}){
   dot=L.marker(here,{keyboard:false,interactive:false,zIndexOffset:1200,icon:L.divIcon({className:'position',iconSize:[18,18]})}).addTo(map)
  }
  dot.setLatLng(here);radius.setLatLng(here).setRadius(coords.accuracy)
- if(first){render();return}
+ if(first&&!selected){render();return}
  // Reuse rows and markers so GPS updates preserve the open popup and map view.
  const items=results.map((r,i)=>({r,el:list.children[i],marker:markers[i]}))
  items.sort((a,b)=>compare(a.r,b.r))
@@ -384,12 +390,18 @@ function draw(){
  if(r===selected&&activePopup?.isOpen())activePopup.setLatLng(pos)
  const today=skatesToday.has(r)
  let label=r[0]+' · '+r[2]+(today?' · Public skate today':'')
- let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'chosen':'rink',html:rinkIcon(r,'pin'),iconSize:[32,32]})}).addTo(layer)
+ let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'rink chosen':'rink',html:rinkIcon(r,'pin'),iconSize:[32,32]})}).addTo(layer)
  m.getElement().setAttribute('aria-label',label)
+ m.getElement().addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){
+   L.DomEvent.stop(event)
+   select(r,false,true)
+  }
+ })
  m.on('click',()=>select(r,false));markers.push(m)
  }
 }
-function select(r,focus){
+function select(r,focus,keyboard=false){
  map.closePopup()
  if(!mapped(r)){showMissing(r);return}
  selected=r
@@ -397,21 +409,46 @@ function select(r,focus){
  draw()
  let i=results.indexOf(r),el=list.children[i];el.classList.add('active');if(!focus)el.scrollIntoView({block:'nearest'})
  let url=r[7]
- activePopup=L.popup({offset:[0,-12],autoPanPadding:[18,30]}).setLatLng(markers[i].getLatLng()).setContent('<div class="head">'+labelFor(r) +tag(r)+'</div><h2>'+esc(r[0])+'</h2><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+'</div>'+session(r)+(r[6]?'<p>'+esc(r[6])+'</p>':'')+links(r)+'<a href="'+url+'" target="_blank" rel="noopener">Google Maps →</a>').openOn(map)
+ activePopup=L.popup({offset:[0,-12],autoPanPadding:[10,18]}).setLatLng(markers[i].getLatLng()).setContent('<div class="head">'+labelFor(r) +tag(r)+'</div><h2>'+esc(r[0])+'</h2><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+'</div>'+session(r)+(r[6]?'<p>'+esc(r[6])+'</p>':'')+links(r)+'<a href="'+url+'" target="_blank" rel="noopener">Google Maps →</a>').openOn(map)
+ if(keyboard){
+  const popup=activePopup.getElement()
+  const heading=popup.querySelector('h2')
+  heading.tabIndex=-1
+  heading.focus({preventScroll:true})
+  popup.addEventListener('keydown',event=>{
+   if(event.key==='Escape'){
+    L.DomEvent.stop(event)
+    map.closePopup()
+   }
+  })
+  activePopup.once('remove',()=>{
+   const target=focus?el.querySelector('button'):markers[results.indexOf(r)]?.getElement()
+   target?.focus({preventScroll:true})
+  })
+ }
 }
 map.on('zoomend',draw).on('popupclose',()=>{selected=null;$('.active')?.classList.remove('active');$('.chosen')?.classList.remove('chosen')})
+const statusButtons=['All','Open','Closed','Verify'].map(value=>{
+ const button=document.createElement('button')
+ button.onclick=()=>{status=value;render()}
+ $('.status').append(button)
+ return {value,button}
+})
 function render(keepView=false){
  const previous=list.scrollTop
  map.closePopup()
- results=data.filter(r=>(status==='All'||r[2]===status)&&enabledTypes.has(kind(r))).sort(compare)
+ const subset=data.filter(r=>enabledTypes.has(kind(r)))
+ results=subset.filter(r=>status==='All'||r[2]===status).sort(compare)
  $('#count').textContent=results.length+' of '+data.length+' rinks'+(results.some(r=>!mapped(r))?' · '+results.filter(r=>!mapped(r)).length+' unpinned':'')
- $('.status').replaceChildren()
- function btn(where,label,pressed,click){let b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',pressed);b.onclick=click;$(where).append(b)}
- for(let s of ['All','Open','Closed','Verify'])btn('.status',(s==='All'?'':'<i class="dot '+s+'"></i>')+s+' '+data.filter(r=>s==='All'||r[2]===s).length,status===s,()=>{status=s;render()})
+ for(const {value,button} of statusButtons){
+  const count=subset.filter(r=>value==='All'||r[2]===value).length
+  button.innerHTML=(value==='All'?'':'<i class="dot '+value+'"></i>')+value+' '+count
+  button.setAttribute('aria-pressed',status===value)
+ }
  updateTypeButtons()
  $('#todayKey').hidden=!results.some(r=>skatesToday.has(r))
  list.innerHTML=results.length?'':!enabledTypes.size?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
- results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=rinkIcon(r,'symbol')+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
+ results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=rinkIcon(r,'symbol')+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=event=>select(r,true,event.detail===0);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
 $('#reset').onclick=()=>{status='All';allTypes()}

@@ -35,6 +35,19 @@ def parse(html):
         raise ValueError('Missing City rink sections')
     text = doc.get_text(' ', strip=True)
     seasonal = bool(re.search(r'all ponds and rinks are closed for the season', text, re.I))
+    # A visible City notice can supersede older badges. Match the scope of
+    # each notice, keeping parking-lot ice independent of a pond closure.
+    closed = r'(?:is|are) (?:temporarily )?closed\b'
+    pleasure_closed = bool(re.search(r'\ball pleasure (?:skating )?rinks '+closed, text, re.I))
+    all_ponds = bool(re.search(r'\ball (?:skating )?ponds '+closed, text, re.I))
+    named_ponds = set()
+    for match in re.finditer(r'\b(?:skating )?ponds? at (.{1,120}?) '+closed, text, re.I):
+        names = match[1].lower().replace('st.', 'st')
+        if re.search(r'[.!?;]', names):
+            continue
+        for park in ('harbourview', 'st vital', 'kildonan'):
+            if park in names:
+                named_ponds.add(park)
     conflict = bool(re.search(r'duck pond rink is not open yet', text, re.I))
     entries = []
     previous = None
@@ -87,11 +100,18 @@ def parse(html):
                 raise ValueError('Empty rink name')
             if seasonal:
                 status, note = 'Closed', 'Seasonal closure announced by the City.'
+            elif not is_pond and pleasure_closed:
+                status, note = 'Closed', 'The City has closed all pleasure rinks.'
+            elif is_pond and 'parking lot' not in name.lower() and 'additional surface' not in name.lower():
+                park_name = name.lower().replace('st.', 'st')
+                if all_ponds or any(park in park_name for park in named_ponds):
+                    status = 'Closed'
+                    note = 'The City has announced a pond closure.'
             entries.append([name, address, status, area, note])
     if not entries and not seasonal:
         raise ValueError('No recognizable listings')
     if not any(row[3] != 'Pond' for row in entries) and not seasonal:
-        if not re.search(r'no pleasure rinks|all pleasure rinks are closed', text, re.I):
+        if not pleasure_closed and not re.search(r'no pleasure rinks', text, re.I):
             raise ValueError('No recognizable pleasure rink table')
     return entries
 

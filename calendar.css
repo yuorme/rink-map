@@ -155,3 +155,38 @@ header .tools{gap:0;white-space:nowrap}
  #mapView aside{overflow:auto}
  #mapView #list{flex-shrink:0;min-height:65px}
 }
+
+/* Keep long rink details and links within the available map area. */
+.mapwrap{container-type:size}
+#map .leaflet-popup-content{width:min(235px,100cqw - 66px)!important;max-height:calc(100cqh - 104px);overflow:auto;overscroll-behavior:contain}
+#map .leaflet-popup-close-button{width:28px;height:28px}
+@container (max-width:650px) or (max-height:470px){
+ .mapwrap:has(.leaflet-popup) :is(.switch,.controls,.locate,#imageryDate){visibility:hidden}
+ #map .leaflet-popup-content{margin:14px}
+}
+@media(min-width:540px) and (max-height:520px){
+ header{flex-wrap:nowrap;height:48px;padding:0 10px;gap:6px}
+ .brand{font-size:15px}
+ .logo{display:none}
+ #views{order:0;width:auto;padding:3px}
+ #views button{font-size:12px;padding:6px 9px}
+ .tools time{font-size:11px}
+ #mapView{flex-direction:row}
+ #mapView aside{width:clamp(270px,41vw,325px);min-height:0;height:100%;overflow:auto}
+ #mapView .filters{padding:5px 8px}
+ #mapView .status,.types.expanded.five{gap:3px}
+ #mapView .status button{height:29px;font-size:11px;gap:3px}
+ #mapView .typeHeading{margin:0;font-size:11px}
+ #mapView .typeHeading button{min-height:24px}
+ #todayKey{font-size:11px}
+ #mapView .types.expanded.five{margin:0}
+ #mapView .types.expanded.five button{height:30px;font-size:9px}
+ #mapView .types.expanded.five .symbol{display:none}
+ #mapView aside .head{padding:6px 9px;font-size:12px}
+ #mapView #list{min-height:78px;flex:1 0 78px}
+ #mapView .item{padding:10px;gap:8px}
+ #mapView .desc button{font-size:13px}
+}
+@container (max-width:340px){
+ .locate:has(#stop:not([hidden])) #near span{display:none}
+}

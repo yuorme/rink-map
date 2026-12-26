@@ -44,6 +44,19 @@ class SessionTests(unittest.TestCase):
         self.assertEqual(kings['slots'][0][2], 'Sat Dec 26 · 1:00 pm–2:00 pm')
         self.assertEqual(kings['slots'][-1][2], 'Sat Mar 13 · 1:00 pm–2:00 pm')
 
+    @patch('profiles.winnipeg.extras.optional_page', return_value='')
+    def test_closures_and_city_sundays(self, page):
+        stamp = datetime(2027, 1, 10, 12, 30, tzinfo=ZoneInfo('America/Winnipeg'))
+        sites = {r[0]: r for r in listings(stamp)}
+        self.assertEqual(sites['Kirkfield Westwood · McBey'][2], 'Closed')
+        for name, count in [('St. Vital Centennial Arena', 12),
+                            ('Transcona East End Community Club', 10)]:
+            meta = sites[name][-1]
+            self.assertTrue(meta['free'])
+            self.assertEqual(len(meta['slots']), count)
+            self.assertFalse(any('Dec 27' in s or 'Jan 03' in s for _, _, s in meta['slots']))
+        self.assertEqual(sites['St. Vital Centennial Arena'][2], 'Open')
+
     def test_keith_bodley(self):
         page = '''SAT, Dec 5, 2026, 2:15 - 3:15 PM - Public Skate
                   SUN, Dec 13, 2026, 1:00 - 2:00 PM - Skate with Santa

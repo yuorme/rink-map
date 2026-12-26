@@ -28,6 +28,22 @@ class Tests(unittest.TestCase):
         self.assertIn('49.9%2C-97.14', after[2][7])
         self.assertEqual([r[0] for r in before], [r[0] for r in after[:2]])
 
+    def test_city_closures_override_badges_only_when_visible(self):
+        alert = ('<div class="callout callout-warning"><p>The skating ponds at Harbourview '
+                 'and St. Vital are temporarily closed for maintenance.<br>'
+                 'All pleasure rinks are closed.</p></div>')
+        html = PAGE.format(new='').replace('<p>The St Vital Duck Pond Rink is not open yet.</p>',
+             '<p>An additional skating surface south of the Duck Pond Pavilion '
+             '<span class="english">Open</span></p>'
+             '<p>Harbourview Recreation Complex <span class="english">Open</span></p>'
+             '<p>Kildonan Park <span class="english">Open</span></p>')
+        def statuses(prefix):
+            return [r[2] for r in build(prefix + html, lambda _: None)]
+        self.assertEqual(statuses('<!--'+alert+'-->'), ['Open']*5)
+        self.assertEqual(statuses(alert), ['Closed','Open','Closed','Open','Closed'])
+        self.assertEqual(statuses('<p>All ponds and rinks are closed for the season</p>'),
+                         ['Closed']*5)
+
     def test_unknown(self):
         rows = build(PAGE.format(new=NEW), lambda _: None)
         self.assertIsNone(rows[-1][4])

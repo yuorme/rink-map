@@ -37,6 +37,7 @@
   {
     "name": "Kirkfield Westwood · McBey",
     "address": "3160 McBey Ave",
+    "closed": true,
     "point": [49.87716, -97.28747],
     "note": "The centre has warned of unsafe outdoor ice. Stay off the ice unless the centre confirms reopening.",
     "source": "https://kirkfieldwestwood.com/"
