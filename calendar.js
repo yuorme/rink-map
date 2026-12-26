@@ -169,31 +169,90 @@
  $('#calPrev').onclick=()=>moveMonth(-1)
  $('#calNext').onclick=()=>moveMonth(1)
  $('#calToday').onclick=()=>{selectedDay=today();renderCalendar()}
- const banner=$('#nextSkate')
+ const strip=$('#skateBanner'), banner=$('#nextSkate'), slide=$('#skateSlide')
+ const pause=$('#skatePause'), advance=$('#skateAdvance')
  const free=sessions.filter(e=>e.r[8].free===true)
  const zoneLabel=$('#calTimezone').textContent
- let nextSkate
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let bannerDay, options=[], index=0, paused=reduced.matches, timer
+ function scheduleRotation(){
+  clearTimeout(timer)
+  if(options.length<2||paused||document.hidden)return
+  timer=setTimeout(()=>{
+   if(banner.matches(':focus-visible')||banner.matches(':hover')&&matchMedia('(hover:hover)').matches){
+    scheduleRotation()
+   }else rotate()
+  },6000)
+ }
+ function setPaused(value){
+  paused=value
+  pause.setAttribute('aria-label',paused?'Play skate rotation':'Pause skate rotation')
+  pause.title=pause.getAttribute('aria-label')
+  pause.querySelector('path').setAttribute('d',paused?'M6 3v18l14-9z':'M5 4h5v16H5zM14 4h5v16h-5z')
+  scheduleRotation()
+ }
+ function rotate(){
+  if(bannerDay!==today()||options.length<2){updateBanner();return}
+  index=(index+1)%options.length
+  drawBanner(true)
+  scheduleRotation()
+ }
+ pause.onclick=()=>setPaused(!paused)
+ advance.onclick=rotate
+ reduced.addEventListener('change',()=>setPaused(reduced.matches))
  function updateBanner(){
-  const now=Date.now()
-  const next=free.find(e=>e.start>now)
-  const when=next && (next.day===today()?'Today':format(next.day,{weekday:'short',month:'short',day:'numeric'}))
-  const label=next?[when+' · '+next.hours+' '+zoneLabel,next.r[0],next.r[8].bannerNote]
+  const day=today()
+  if(day!==bannerDay){
+   bannerDay=day
+   options=free.filter(e=>e.day===day)
+   if(!options.length){
+    const future=free.find(e=>e.day>day)
+    if(future)options=[future]
+   }
+   const first=options.findIndex(e=>e.end>Date.now())
+   index=first<0?0:first
+   pause.hidden=advance.hidden=options.length<2
+   setPaused(paused)
+   strip.hidden=false
+   map.invalidateSize({pan:false})
+  }
+  drawBanner(false)
+ }
+ function drawBanner(animate){
+  const e=options[index], now=Date.now()
+  const isToday=e?.day===bannerDay
+  const title=isToday?'Free indoor skate':'Next free indoor skate'
+  const state=e&&(now>=e.end?'Ended':now>=e.start?'Now':'Today')
+  const when=isToday?state:e?format(e.day,{weekday:'short',month:'short',day:'numeric'}):''
+  const label=e?[when+' · '+e.hours+' '+zoneLabel,e.r[0],e.r[8].bannerNote]
    .filter(Boolean).join(' · '):'No upcoming sessions listed'
-  nextSkate=next
-  if(banner.querySelector('.fullSkate').textContent===label)return
-  banner.disabled=!next
-  banner.setAttribute('aria-label','Next free indoor skate · '+label)
-  banner.querySelector('.fullSkate').textContent=label
-  const hours=next?.hours.replaceAll(':00','').replace(/ (am|pm)–(?=.* \1$)/,'–')
-  banner.querySelector('.shortWhen').textContent=next?' · '+when+' · '+hours:''
-  const venue=next?.r[8].bannerNote?next.r[0].split(' · ').at(-1):next?.r[0].replace('Community Centre','CC')
-  banner.querySelector('.shortRink').textContent=next?
-   [venue,next.r[8].bannerNote].filter(Boolean).join(' · '):label
-  banner.hidden=false
-  map.invalidateSize({pan:false})
+  const count=options.length>1?(index+1)+' of '+options.length+' · ':''
+  const description=count+title+' · '+label
+  if(banner.getAttribute('aria-label')===description)return
+  const previous=animate&&!reduced.matches?slide.cloneNode(true):null
+  banner.disabled=!e
+  banner.setAttribute('aria-label',description)
+  advance.querySelector('span').textContent=(index+1)+'/'+options.length
+  slide.querySelector('.skateTitle').textContent=title
+  slide.querySelector('.fullSkate').textContent=label
+  const hours=e?.hours.replaceAll(':00','').replace(/ (am|pm)–(?=.* \1$)/,'–').replaceAll(' ','')
+  slide.querySelector('.shortWhen').textContent=e?' · '+when+' '+hours:''
+  const name=e?.r[0].replace('Community Centre','CC')
+  const venue=e?.r[8].bannerNote?name.split(' · ').at(-1):name
+  slide.querySelector('.shortRink').textContent=e?
+   [venue,e.r[8].bannerNote].filter(Boolean).join(' · '):label
+  if(previous){
+   previous.removeAttribute('id')
+   previous.setAttribute('aria-hidden','true')
+   banner.querySelector('[aria-hidden=true]')?.remove()
+   banner.append(previous)
+   const timing={duration:360,easing:'ease-in-out'}
+   previous.animate({transform:['translateY(0)','translateY(-100%)']},timing).onfinish=()=>previous.remove()
+   slide.animate({transform:['translateY(100%)','translateY(0)']},timing)
+  }
  }
  banner.onclick=()=>{
-  updateBanner()
+  const nextSkate=options[index]
   if(!nextSkate)return
   region=all
   for(const item of $('#calRegions').children)item.setAttribute('aria-pressed',item.textContent===all)
@@ -241,5 +300,5 @@
  window.addEventListener('hashchange',syncView)
  syncView()
  setInterval(()=>refreshCalendar(),15000)
- document.addEventListener('visibilitychange',()=>refreshCalendar())
+ document.addEventListener('visibilitychange',()=>{refreshCalendar();scheduleRotation()})
 })()

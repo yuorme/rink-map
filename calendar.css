@@ -117,11 +117,18 @@ header{flex:none}
  .calDots{gap:1px}
 }
 
-#nextSkate{flex:none;justify-content:center;gap:14px;background:#e3f6f1;color:#114e4b;padding:10px 14px;line-height:1.35;border-bottom:1px solid #b9e3db;font-size:14px}
-#nextSkate strong{color:#046558}
-#nextSkate:not(:disabled)::after{content:'→';font-size:17px}
-#nextSkate:enabled:hover{background:#cff0e8}
+#skateBanner{display:flex;align-items:center;justify-content:center;flex:none;background:#e3f6f1;color:#114e4b;border-bottom:1px solid #b9e3db;font-size:14px}
+#skateBanner button{height:44px;background:transparent}
+#skateBanner button:enabled:hover{background:#cff0e8}
+#skateBanner button:focus-visible{outline:2px solid #046558;outline-offset:-3px}
+#skatePause,#skateAdvance{flex:none;min-width:44px;color:#046558}
+#skatePause svg{fill:currentColor;stroke:none}
+#skateAdvance{gap:1px;font-size:12px;font-weight:bold;font-variant-numeric:tabular-nums;padding:0 5px}
+#nextSkate{position:relative;overflow:hidden;width:min(850px,100%);min-width:0}
 #nextSkate:disabled{cursor:default}
+.skateSlide{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:12px;line-height:1.35;padding:0 4px}
+.skateSlide strong{color:#046558}
+#nextSkate:enabled .skateSlide::after{content:'→';font-size:17px}
 header .tools{gap:0;white-space:nowrap}
 #snapshotInfo{background:transparent;color:#c5ecff;width:32px;height:32px;margin-right:-6px}
 #snapshotInfo svg{width:18px;height:18px}
@@ -130,15 +137,16 @@ header .tools{gap:0;white-space:nowrap}
 .shortStamp,.shortWhen,.shortRink{display:none}
 @media(max-width:910px){
  #snapshotDetails{top:44px;right:10px}
- .fullStamp,.fullSkate,#nextSkate:not(:disabled)::after{display:none}
+ .fullStamp,.fullSkate,#nextSkate:enabled .skateSlide::after{display:none}
  .shortStamp,.shortWhen{display:inline}
- #nextSkate{display:block;padding:6px 8px;font-size:12px;line-height:16px;white-space:nowrap}
+ .skateSlide{display:block;padding:6px 2px;font-size:12px;line-height:16px;white-space:nowrap}
  #nextSkate strong,.shortRink{display:block;overflow:hidden;text-overflow:ellipsis}
  .shortWhen{font-weight:normal}
- #nextSkate:enabled .shortRink::after{content:' →'}
+ #skateAdvance{padding:0;font-size:11px}
 }
 @media(max-width:359px){
- #nextSkate{font-size:11px}
+ #skatePause,#skateAdvance{min-width:38px}
+ .skateSlide{font-size:11px}
  .tools time{font-size:10px}
 }
 @media(max-width:720px) and (max-height:700px){
