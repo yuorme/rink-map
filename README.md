@@ -8,6 +8,8 @@ On HTTPS or localhost, the site requests location on load. Your browser asks for
 
 All rink types start selected. Click or tap individual types to include or exclude them. Use **All** or **None** to change every type without changing the status filter. Turning off the last type leaves the list empty. **Reset filters** clears both filters.
 
+A purple border marks indoor rinks with a public skate on the current local date, including sessions that have ended. The border pulses on the map unless reduced motion is enabled. Select a pin to see today's times.
+
 Indoor public skate times use the local session schedule. Open means a session is scheduled now. Closed means no current public session within the known schedule. Verify means hours are unconfirmed. Use the venue link to check cancellations, fees and registration. These labels do not indicate general building hours.
 
 The banner cycles through all free indoor skates for the local day every six seconds, independent of filters. It starts with an active or upcoming session and labels finished sessions as ended. If there are none today, it shows the next scheduled skate. Select a listing to open it in the calendar. Use the pause and next buttons to browse at your own pace. Reduced motion starts the rotation paused.

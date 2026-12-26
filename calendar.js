@@ -11,7 +11,7 @@
   return {r,region:regionOf(r),day,hours,start,end}
  })).sort((a,b)=>a.start-b.start||a.r[0].localeCompare(b.r[0]))
  const dayKey=d=>new Date(d).toISOString().slice(0,10)
- const today=()=>dayKey(Date.now()+settings.timeOffset)
+ const today=()=>localDay(Date.now())
  const format=(date,options)=>new Date(date).toLocaleDateString('en-CA',{...options,timeZone:'UTC'})
  const fullDate=day=>format(day,{month:'long',weekday:'long',day:'numeric',year:'numeric'})
  const colour=region=>colours[region]||'#55687b'

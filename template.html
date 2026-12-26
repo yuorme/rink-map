@@ -39,6 +39,15 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
 @media(max-width:720px){.leaflet-marker-icon .pin{width:24px;height:24px;margin:4px}.pin svg{width:16px;height:16px}.leaflet-control-attribution{font-size:8px!important}}
 @media(max-width:720px){.tools{flex-shrink:0}.brand{font-size:16px}header{padding:0 9px;gap:5px}}@media(max-width:380px){.brand{font-size:14px}.logo{display:none}}.indoor{border-radius:6px}.featured{border-radius:50% 50% 6px 6px}
 .types.expanded{display:grid;grid-template-columns:1fr 1fr}
+#todayKey,.skateToday{--today-ring:#7034d5}
+#todayKey{display:flex;align-items:center;gap:6px;font-size:12px;color:#5622a9;font-weight:600}
+#todayKey::before{content:"";width:10px;height:10px;border:2px solid var(--today-ring);border-radius:4px}
+.pin.skateToday{box-shadow:0 0 0 3px var(--today-ring),0 0 0 4px white,0 2px 7px #102d5066}
+.item .symbol.skateToday{box-shadow:0 0 0 2px white,0 0 0 4px var(--today-ring)}
+@media(prefers-reduced-motion:no-preference){
+ .pin.skateToday::after{content:"";position:absolute;inset:-5px;border:2px solid var(--today-ring);border-radius:9px;pointer-events:none;animation:skatePulse 2.2s ease-out infinite}
+ @keyframes skatePulse{0%{transform:scale(1);opacity:.95}80%,100%{transform:scale(1.55);opacity:0}}
+}
 .session{font-size:12px;line-height:1.35;margin-top:6px;color:#315c84}
 .leaflet-popup-content .schedule{background:white;color:#1557aa;border:1px solid #bed2e8;margin:9px 0 -5px;padding:8px}
 .leaflet-popup-content .session{font-size:13px;font-weight:600}
@@ -62,7 +71,7 @@ aside{width:386px;box-shadow:2px 0 10px #14365b16;z-index:2}.filters{padding:22p
  <button id="nextSkate"><span id="skateSlide" class="skateSlide"><strong><span class="skateTitle"></span><span class="shortWhen"></span></strong><span class="fullSkate"></span><span class="shortRink"></span></span></button>
  <button id="skateAdvance" hidden aria-label="Show next skate" title="Show next skate"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
 </section>
-<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">Last updated over 48 hours ago. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters"><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
+<div hidden id="stale" style="padding:7px;text-align:center;background:#fff1c5;font-size:13px">Last updated over 48 hours ago. Check Source updates before skating.</div><div id="panes"><main id="mapView"><aside><div class="filters"><div class="status"></div><div class="typeHeading"><strong id="typeTitle">Rink types</strong><span hidden id="todayKey">Public skate today</span><div style="display:flex;gap:6px"><button id="allTypes" aria-label="Select all rink types">All</button><button id="noTypes" aria-label="Select no rink types">None</button></div></div><div class="types" role="group" aria-labelledby="typeTitle"></div></div>
 <div class="head"><span id="count" aria-live="polite"></span><button id="reset">Reset filters</button></div><div id="list"></div></aside>
 <div class="mapwrap"><div id="map" aria-label="Rink locations"></div><div class="switch"><button aria-pressed="true">Standard</button><button aria-pressed="false">Satellite</button></div><div class="locate"><button id="near" title="Near me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></svg><span>Near me</span></button><small id="location" role="status">Sort by distance</small><button id="stop" aria-label="Stop location" hidden>Stop</button></div><span id="imageryDate" hidden></span><div class="controls"><button aria-label="Fit all results" title="Fit all results"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div></div></main>
 <section hidden id="calendar" aria-label="Indoor public skating calendar">
@@ -182,9 +191,19 @@ function scheduleStatus(meta,now){
  if(!meta?.start||now<meta.start||now>=meta.end)return 'Verify'
  return meta.slots.some(([a,b])=>a<=now&&now<b)?'Open':'Closed'
 }
+const localDay=now=>new Date(now+settings.timeOffset).toISOString().slice(0,10)
+let mapDay
+const skatesToday=new Set()
 function refreshSessions(){
- let changed=false
- const now=Date.now()
+ const now=Date.now(), day=localDay(now)
+ let changed=day!==mapDay
+ if(changed){
+  mapDay=day
+  skatesToday.clear()
+  for(const r of data){
+   if(kind(r)==='Indoor'&&r[8]?.calendar?.some(([date])=>date===day))skatesToday.add(r)
+  }
+ }
  for(const r of data)if(kind(r)==='Indoor'&&r[8]){
   const next=scheduleStatus(r[8],now)
   if(next!==r[2]){changed=true;r[2]=next}
@@ -194,6 +213,14 @@ function refreshSessions(){
 function session(r){
  if(kind(r)!=='Indoor')return ''
  const m=r[8],now=Date.now()
+ if(skatesToday.has(r)){
+  const times=m.calendar.flatMap(([day,hours],i)=>{
+   if(day!==mapDay)return []
+   const [start,end]=m.slots[i]
+   return [hours+(now>=end?' (ended)':now>=start?' (now)':'')]
+  })
+  return '<div class="session"><strong>Today</strong> · '+esc(times.join(' · '))+'</div>'
+ }
  const slot=m?.slots?.find(([a,b])=>b>now)
  const line=r[2]==='Verify'?'Confirm public skate times':slot?
   (slot[0]<=now?'Skating now · ':'Next · ')+slot[2]:'No current public skate'
@@ -342,8 +369,9 @@ function draw(){
  let pos=q.distanceTo(p)<.01?L.latLng(loc(r)):map.unproject(p)
  if(q.distanceTo(p)>12)L.polyline([loc(r),pos],{color:'#4a6080',weight:1.6,interactive:false}).addTo(layer)
  if(r===selected&&activePopup?.isOpen())activePopup.setLatLng(pos)
- let label=r[0]+' · '+r[2]
- let m=L.marker(pos,{title:label,alt:label,icon:L.divIcon({className:r===selected?'chosen':'rink',html:symbol(kind(r),'pin '+r[2]),iconSize:[32,32]})}).addTo(layer)
+ const today=skatesToday.has(r)
+ let label=r[0]+' · '+r[2]+(today?' · Public skate today':'')
+ let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'chosen':'rink',html:symbol(kind(r),'pin '+r[2]+(today?' skateToday':'')),iconSize:[32,32]})}).addTo(layer)
  m.getElement().setAttribute('aria-label',label)
  m.on('click',()=>select(r,false));markers.push(m)
  }
@@ -368,8 +396,9 @@ function render(keepView=false){
  function btn(where,label,pressed,click){let b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',pressed);b.onclick=click;$(where).append(b)}
  for(let s of ['All','Open','Closed','Verify'])btn('.status',(s==='All'?'':'<i class="dot '+s+'"></i>')+s+' '+data.filter(r=>s==='All'||r[2]===s).length,status===s,()=>{status=s;render()})
  updateTypeButtons()
+ $('#todayKey').hidden=!results.some(r=>skatesToday.has(r))
  list.innerHTML=results.length?'':!enabledTypes.size?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
- results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=symbol(kind(r),"symbol "+r[2])+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
+ results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=symbol(kind(r),'symbol '+r[2]+(skatesToday.has(r)?' skateToday':''))+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
 $('#reset').onclick=()=>{status='All';allTypes()}
