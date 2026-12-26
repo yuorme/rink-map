@@ -18,7 +18,7 @@
  const cal=$('#calendar'),days=$('#calDays'),agenda=$('#calEvents'),rink=$('#calRink')
  const locate=$('#calLocate')
  const distanceFields=new Map()
- locate.onclick=()=>watch===null?startLocation():stopLocation()
+ locate.onclick=()=>watch===null?startLocation():disableLocation()
  window.addEventListener('rinklocation',({detail})=>{
   locate.textContent=stopButton.hidden?'Use my location':'Stop location'
   const status=$('#calLocationStatus')

@@ -142,7 +142,7 @@ header .tools{gap:0;white-space:nowrap}
  .tools time{font-size:10px}
 }
 @media(max-width:720px) and (max-height:700px){
- #mapView aside{min-height:min(260px,60%)}
+ #mapView aside{min-height:min(216px,60%)}
  #mapView .filters{padding-block:4px}
  #mapView aside{overflow:auto}
  #mapView #list{flex-shrink:0;min-height:65px}
