@@ -193,7 +193,13 @@ function scheduleStatus(meta,now){
 }
 const localDay=now=>new Date(now+settings.timeOffset).toISOString().slice(0,10)
 let mapDay
-const skatesToday=new Set()
+const skatesToday=new Set(), remainingToday=new Set()
+// Pin colour represents availability later today as well as an active session.
+// Keep the status tag and filter tied to the current skating window.
+function rinkIcon(r,cls){
+ const colour=remainingToday.has(r)?'Open':r[2]
+ return symbol(kind(r),cls+' '+colour+(skatesToday.has(r)?' skateToday':''))
+}
 function refreshSessions(){
  const now=Date.now(), day=localDay(now)
  let changed=day!==mapDay
@@ -205,6 +211,13 @@ function refreshSessions(){
   }
  }
  for(const r of data)if(kind(r)==='Indoor'&&r[8]){
+  const remaining=skatesToday.has(r)&&r[8].calendar.some(([date],i)=>
+   date===day&&r[8].slots[i][1]>now)
+  if(remaining!==remainingToday.has(r)){
+   changed=true
+   if(remaining)remainingToday.add(r)
+   else remainingToday.delete(r)
+  }
   const next=scheduleStatus(r[8],now)
   if(next!==r[2]){changed=true;r[2]=next}
  }
@@ -371,7 +384,7 @@ function draw(){
  if(r===selected&&activePopup?.isOpen())activePopup.setLatLng(pos)
  const today=skatesToday.has(r)
  let label=r[0]+' · '+r[2]+(today?' · Public skate today':'')
- let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'chosen':'rink',html:symbol(kind(r),'pin '+r[2]+(today?' skateToday':'')),iconSize:[32,32]})}).addTo(layer)
+ let m=L.marker(pos,{title:label,alt:label,zIndexOffset:today?500:0,icon:L.divIcon({className:r===selected?'chosen':'rink',html:rinkIcon(r,'pin'),iconSize:[32,32]})}).addTo(layer)
  m.getElement().setAttribute('aria-label',label)
  m.on('click',()=>select(r,false));markers.push(m)
  }
@@ -398,7 +411,7 @@ function render(keepView=false){
  updateTypeButtons()
  $('#todayKey').hidden=!results.some(r=>skatesToday.has(r))
  list.innerHTML=results.length?'':!enabledTypes.size?'<div class="empty">Choose a rink type or select All.</div>':'<div class="empty">No matching rinks. Try resetting the filters.</div>'
- results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=symbol(kind(r),'symbol '+r[2]+(skatesToday.has(r)?' skateToday':''))+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
+ results.forEach(r=>{let el=document.createElement('div');el.className='item';el.innerHTML=rinkIcon(r,'symbol')+'<div class="desc"><button>'+esc(r[0])+'</button><div class="addr"><span class="distance">'+distanceLabel(r)+'</span> '+esc(r[1])+(!mapped(r)?' · No pin':'')+'</div>'+session(r)+'</div>'+tag(r);el.onclick=()=>select(r,true);list.append(el)})
  list.scrollTop=keepView?previous:0;if(!keepView)nearby();draw()
 }
 $('#reset').onclick=()=>{status='All';allTypes()}
