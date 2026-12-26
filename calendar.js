@@ -180,9 +180,15 @@
   const label=next?[when+' · '+next.hours+' '+zoneLabel,next.r[0],next.r[8].bannerNote]
    .filter(Boolean).join(' · '):'No upcoming sessions listed'
   nextSkate=next
-  if(banner.querySelector('span').textContent===label)return
+  if(banner.querySelector('.fullSkate').textContent===label)return
   banner.disabled=!next
-  banner.querySelector('span').textContent=label
+  banner.setAttribute('aria-label','Next free indoor skate · '+label)
+  banner.querySelector('.fullSkate').textContent=label
+  const hours=next?.hours.replaceAll(':00','').replace(/ (am|pm)–(?=.* \1$)/,'–')
+  banner.querySelector('.shortWhen').textContent=next?' · '+when+' · '+hours:''
+  const venue=next?.r[8].bannerNote?next.r[0].split(' · ').at(-1):next?.r[0].replace('Community Centre','CC')
+  banner.querySelector('.shortRink').textContent=next?
+   [venue,next.r[8].bannerNote].filter(Boolean).join(' · '):label
   banner.hidden=false
   map.invalidateSize({pan:false})
  }

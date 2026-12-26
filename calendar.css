@@ -122,10 +122,24 @@ header{flex:none}
 #nextSkate:not(:disabled)::after{content:'→';font-size:17px}
 #nextSkate:enabled:hover{background:#cff0e8}
 #nextSkate:disabled{cursor:default}
-@media(max-width:900px){
- #nextSkate{display:block;padding:6px 10px;font-size:12px;text-wrap:balance}
- #nextSkate strong{display:block}
- #nextSkate:not(:disabled)::after{font-size:13px;margin-left:5px}
+header .tools{gap:0;white-space:nowrap}
+#snapshotInfo{background:transparent;color:#c5ecff;width:32px;height:32px;margin-right:-6px}
+#snapshotInfo svg{width:18px;height:18px}
+#snapshotDetails{position:fixed;inset:60px 20px auto auto;margin:0;padding:12px 16px;border:1px solid #cedce9;border-radius:10px;background:white;color:#173353;font-size:13px;box-shadow:0 4px 18px #102d5030}
+#snapshotDetails a{color:#1557aa;padding:10px 0 0;border:0;justify-content:start}
+.shortStamp,.shortWhen,.shortRink{display:none}
+@media(max-width:910px){
+ #snapshotDetails{top:44px;right:10px}
+ .fullStamp,.fullSkate,#nextSkate:not(:disabled)::after{display:none}
+ .shortStamp,.shortWhen{display:inline}
+ #nextSkate{display:block;padding:6px 8px;font-size:12px;line-height:16px;white-space:nowrap}
+ #nextSkate strong,.shortRink{display:block;overflow:hidden;text-overflow:ellipsis}
+ .shortWhen{font-weight:normal}
+ #nextSkate:enabled .shortRink::after{content:' →'}
+}
+@media(max-width:359px){
+ #nextSkate{font-size:11px}
+ .tools time{font-size:10px}
 }
 @media(max-width:720px) and (max-height:700px){
  #mapView aside{min-height:min(260px,60%)}

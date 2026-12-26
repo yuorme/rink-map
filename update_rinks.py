@@ -110,6 +110,7 @@ def write_site(folder, rows, stamp, output):
     vendor = ROOT/'vendor'
     js = read(vendor/'leaflet.js').split('//# sourceMappingURL')[0]
     values = dict(SETTINGS=inline(settings), RINKS=inline(rows), ISO=stamp.isoformat(),
+                  SHORTDATE=stamp.strftime('%b %d · ')+stamp.strftime('%I:%M %p').lstrip('0').lower(),
                   DATE=stamp.strftime('%b %d, %Y · %I:%M %p %Z'),
                   TITLE=html.escape(opts['title']), SOURCE=html.escape(source, quote=True),
                   CSS=read(vendor/'leaflet.css'),
@@ -118,6 +119,7 @@ def write_site(folder, rows, stamp, output):
     template = read(ROOT/'template.html')
     if not source:
         template = template.replace('<a target="_blank" rel="noopener" href="__SOURCE__">Source updates →</a>', '')
+        template = template.replace('Snapshot details and source updates', 'Snapshot details')
         template = template.replace('Check Source updates before skating.', 'Confirm conditions before skating.')
     page = re.sub(r'__([A-Z]+)__', lambda m: values[m[1]], template)
     report = dict(checked_at=stamp.isoformat(), source=source,
