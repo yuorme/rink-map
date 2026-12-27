@@ -586,7 +586,7 @@ function showMissing(r){
  actions.append('Search maps',mapLinks(r))
  d.querySelector('button').before(actions)
 }
-function stale(){document.getElementById('stale').hidden=Date.now()-Date.parse('__ISO__')<172800000;map.invalidateSize()}
+function stale(){const el=document.getElementById('stale'),age=Date.now()-Date.parse('__ISO__');if(age< -3600000){el.textContent='The last update appears to be in the future on this device. Check the date and time on your device.';el.hidden=false}else if(age>=172800000){el.textContent='Last updated over 48 hours ago. Check Source updates before skating.';el.hidden=false}else{el.hidden=true}map.invalidateSize()}
 stale();setInterval(stale,600000)
 </script>
 <script>__CALJS__</script></html>
