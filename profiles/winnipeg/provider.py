@@ -116,9 +116,13 @@ def parse(html):
     return entries
 
 
+APOSTROPHES = str.maketrans("", "", "\u0027\u2019\u2018\u02bc")
+
+
 def geocode(address):
     """Accept only one unique point for the exact City civic address."""
-    addr = clean(address).upper().replace('.', '')
+    # The City data has no apostrophes, so drop straight and curly ones for the lookup only.
+    addr = clean(address).upper().replace('.', '').translate(APOSTROPHES)
     if not re.match(r'^\d+\s', addr):
         return None
     aliases = {'STREET':'ST','ROAD':'RD','AVENUE':'AVE','BOULEVARD':'BLVD',
