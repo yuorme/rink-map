@@ -60,3 +60,26 @@ class Tests(unittest.TestCase):
     @patch('profiles.winnipeg.provider.fetch', return_value='[{"point":{"coordinates":[-97,49.9]}},{"point":{"coordinates":[-97.1,49.8]}}]')
     def test_ambiguous(self, fetch):
         self.assertIsNone(geocode('123 Example St'))
+
+    @patch('profiles.winnipeg.provider.fetch',
+           return_value='[{"point":{"coordinates":[-97.1,49.8]}}]')
+    def test_apostrophes_are_dropped_for_lookup_only(self, fetch):
+        from urllib.parse import parse_qs, urlparse
+        for address in ("580 ST ANNES RD", "580 St. Anne's Rd",
+                        "580 St. Anne\u2019s Rd", "580 St. Anne\u2018s Rd"):
+            with self.subTest(address=address):
+                original = address
+                self.assertEqual(geocode(address), (49.8, -97.1))
+                self.assertEqual(address, original)
+                query = parse_qs(urlparse(fetch.call_args[0][0]).query)
+                self.assertEqual(query['full_address'], ['580 ST ANNES RD'])
+
+    @patch('profiles.winnipeg.provider.fetch',
+           return_value='[{"point":{"coordinates":[-97,49.9]}},{"point":{"coordinates":[-97.1,49.8]}}]')
+    def test_apostrophe_lookup_keeps_unique_match_check(self, fetch):
+        self.assertIsNone(geocode("580 St. Anne\u2019s Rd"))
+
+    @patch('profiles.winnipeg.provider.fetch',
+           return_value='[{"point":{"coordinates":[-97.1,45.0]}}]')
+    def test_apostrophe_lookup_keeps_bounds_check(self, fetch):
+        self.assertIsNone(geocode("580 St. Anne's Rd"))
